@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Certifications & Achievements — Rohan Deshmukh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 38vh;
+      display: flex; align-items: center;
+      padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+      background: var(--white);
+    }
+    .page-hero-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.22; pointer-events: none;
+    }
+    .page-hero-blob-1 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #818CF8, #4F46E5);
+      top: -100px; left: -80px;
+      animation: morphBlob 10s ease-in-out infinite alternate;
+    }
+    .page-hero-blob-2 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #FDE68A, #F59E0B);
+      bottom: -60px; right: -40px;
+      animation: morphBlob 7s ease-in-out infinite alternate-reverse;
+    }
+    .page-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .page-hero-back {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .82rem; font-weight: 600; color: var(--indigo);
+      margin-bottom: 1.4rem;
+      transition: gap .2s;
+    }
+    .page-hero-back:hover { gap: .8rem; }
+    .page-hero-back svg { width: 16px; height: 16px; }
+    .page-hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem; color: var(--indigo);
+      letter-spacing: .14em; text-transform: uppercase;
+      margin-bottom: .5rem;
+    }
+    .page-hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+      color: var(--ink); margin-bottom: 1rem;
+    }
+    .page-hero-title span { color: var(--indigo); }
+    .page-hero-sub {
+      color: var(--ink-muted); font-size: 1rem; max-width: 520px; line-height: 1.7;
+    }
+
+    /* ── CERT CARDS GRID ── */
+    .cert-page-section { padding: 4rem 2rem 6rem; background: var(--bg-alt); }
+    .cert-page-section .container { max-width: 1100px; margin: 0 auto; }
+
+    .cert-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.6rem;
+      margin-bottom: 5rem;
+    }
+
+    .cert-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      cursor: default;
+    }
+    .cert-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(79,70,229,.3);
+    }
+
+    /* shimmer accent stripe */
+    .cert-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--indigo), var(--indigo-md), #A5B4FC);
+      border-radius: 20px 20px 0 0;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s cubic-bezier(.4,0,.2,1);
+    }
+    .cert-card:hover::before { transform: scaleX(1); }
+
+    /* floating bg icon */
+    .cert-card-bg-icon {
+      position: absolute; right: -10px; top: -10px;
+      font-size: 6rem; opacity: .04;
+      pointer-events: none; user-select: none;
+      transition: opacity .3s, transform .4s;
+    }
+    .cert-card:hover .cert-card-bg-icon { opacity: .07; transform: scale(1.1) rotate(-5deg); }
+
+    .cert-card-top {
+      display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem;
+    }
+    .cert-card-icon {
+      width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      border: 1.5px solid var(--border);
+      background: var(--indigo-lt);
+      box-shadow: 0 2px 12px rgba(79,70,229,.12);
+      transition: transform .3s;
+    }
+    .cert-card:hover .cert-card-icon { transform: rotate(-6deg) scale(1.08); }
+
+    .cert-card-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.1rem; font-weight: 800; color: var(--ink);
+      line-height: 1.3; margin-bottom: .25rem;
+    }
+    .cert-card-issuer { font-size: .8rem; color: var(--ink-muted); line-height: 1.5; }
+    .cert-card-issuer strong { color: var(--indigo); font-weight: 600; }
+
+    .cert-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 1.2rem; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: .6rem;
+    }
+    .cert-card-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem; color: var(--ink-light);
+      background: var(--bg-alt); border: 1px solid var(--border);
+      padding: .25rem .7rem; border-radius: 99px;
+    }
+    .cert-card-badge {
+      font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+      padding: .25rem .7rem; border-radius: 99px;
+    }
+    .cert-card-badge--verified {
+      background: rgba(16,185,129,.1); color: #059669;
+      border: 1px solid rgba(16,185,129,.25);
+    }
+    .cert-card-badge--govt {
+      background: rgba(79,70,229,.1); color: var(--indigo);
+      border: 1px solid rgba(79,70,229,.2);
+    }
+
+    /* ── ACHIEVEMENT SECTION ── */
+    .ach-page-section { padding: 2rem 2rem 6rem; background: var(--white); }
+    .ach-page-section .container { max-width: 1100px; margin: 0 auto; }
+
+    .ach-section-head {
+      margin-bottom: 2.5rem;
+    }
+
+    .ach-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .ach-big-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 1.2rem;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .ach-big-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(245,158,11,.35);
+    }
+
+    /* gold shimmer on hover */
+    .ach-big-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(253,230,138,.08), transparent 60%);
+      opacity: 0; transition: opacity .4s;
+      pointer-events: none;
+    }
+    .ach-big-card:hover::after { opacity: 1; }
+
+    .ach-big-card-top { display: flex; align-items: flex-start; gap: 1.1rem; }
+    .ach-medal {
+      width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem;
+      background: linear-gradient(135deg, #FDE68A, #F59E0B);
+      box-shadow: 0 4px 16px rgba(245,158,11,.3);
+      animation: medalFloat 3s ease-in-out infinite;
+    }
+    @keyframes medalFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-4px); }
+    }
+    .ach-big-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem; font-weight: 800; color: var(--ink); line-height: 1.3;
+    }
+    .ach-big-card-event {
+      font-size: .82rem; color: var(--indigo); font-weight: 600;
+      margin-top: .2rem;
+    }
+    .ach-big-card-desc {
+      font-size: .88rem; color: var(--ink-muted); line-height: 1.7;
+    }
+    .ach-big-card-footer {
+      display: flex; align-items: center; gap: .6rem; flex-wrap: wrap;
+      padding-top: 1rem; border-top: 1px solid var(--border);
+    }
+    .ach-tag {
+      font-size: .72rem; font-weight: 600;
+      background: #FFFBEB; color: #92400E;
+      border: 1px solid #FDE68A;
+      padding: .22rem .65rem; border-radius: 99px;
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      margin-bottom: 4rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .stats-strip-item {
+      background: var(--white); padding: 1.6rem 1.2rem; text-align: center;
+      transition: background .2s;
+    }
+    .stats-strip-item:hover { background: var(--indigo-lt); }
+    .stats-strip-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2rem; font-weight: 800; color: var(--indigo);
+      display: block;
+    }
+    .stats-strip-label { font-size: .78rem; color: var(--ink-muted); margin-top: .2rem; }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed; inset: 0; pointer-events: none; z-index: 999;
+    }
+
+    @media (max-width: 640px) {
+      .cert-cards-grid, .ach-cards-grid { grid-template-columns: 1fr; }
+      .stats-strip { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV (same as main) -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">RD<span class="logo-dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="certifications.html" class="active">Certs</a></li>
+        <li><a href="work.html">Work</a></li>
+      </ul>
+      <a href="mailto:rohansureshdeshmukh385@gmail.com" class="nav-cta">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ── PAGE HERO ── -->
+  <div class="page-hero">
+    <div class="page-hero-blob page-hero-blob-1"></div>
+    <div class="page-hero-blob page-hero-blob-2"></div>
+    <div class="page-hero-inner">
+      <a href="index.html" class="page-hero-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Portfolio
+      </a>
+      <p class="page-hero-eyebrow">Credentials</p>
+      <h1 class="page-hero-title">Certifications &amp;<br><span>Achievements</span></h1>
+      <p class="page-hero-sub">Government-backed industry certifications from IIT Bombay &amp; MeitY, plus research recognition at Maharashtra's largest inter-university convention.</p>
+    </div>
+  </div>
+
+  <!-- ── STATS STRIP ── -->
+  <section class="cert-page-section">
+    <div class="container">
+
+      <div class="stats-strip reveal">
+        <div class="stats-strip-item">
+          <span class="stats-strip-num" data-target="3">0</span>
+          <span class="stats-strip-label">Certifications</span>
+        </div>
+        <div class="stats-strip-item">
+          <span class="stats-strip-num" data-target="2">0</span>
+          <span class="stats-strip-label">Research Awards</span>
+        </div>
+        <div class="stats-strip-item">
+          <span class="stats-strip-num" data-target="2">0</span>
+          <span class="stats-strip-label">Avishkar Levels</span>
+        </div>
+        <div class="stats-strip-item">
+          <span class="stats-strip-num">IIT</span>
+          <span class="stats-strip-label">Bombay Backed</span>
+        </div>
+      </div>
+
+      <!-- CERT CARDS -->
+      <div class="sec-head reveal" style="margin-bottom:2rem">
+        <p class="sec-eyebrow">Certifications</p>
+        <h2 class="sec-title">Industry <span class="accent">Credentials</span></h2>
+      </div>
+
+      <div class="cert-cards-grid">
+
+        <!-- Linux -->
+        <div class="cert-card reveal" data-delay="0">
+          <div class="cert-card-bg-icon">🐧</div>
+          <div class="cert-card-top">
+            <div class="cert-card-icon">🐧</div>
+            <div>
+              <div class="cert-card-name">Linux Administration</div>
+              <div class="cert-card-issuer">
+                <strong>SevenMentor</strong> in association with<br>
+                IIT Bombay &amp; MeitY, Government of India
+              </div>
+            </div>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-muted);line-height:1.65;margin-bottom:1rem">
+            Covers Linux system administration, shell scripting, process management, file systems, networking fundamentals, and command-line proficiency for production environments.
+          </p>
+          <div class="cert-card-footer">
+            <span class="cert-card-date">Aug 2024</span>
+            <div style="display:flex;gap:.5rem">
+              <span class="cert-card-badge cert-card-badge--verified">✓ Verified</span>
+              <span class="cert-card-badge cert-card-badge--govt">Govt. of India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AWS -->
+        <div class="cert-card reveal" data-delay="100">
+          <div class="cert-card-bg-icon">☁️</div>
+          <div class="cert-card-top">
+            <div class="cert-card-icon">☁️</div>
+            <div>
+              <div class="cert-card-name">AWS Cloud Fundamentals</div>
+              <div class="cert-card-issuer">
+                <strong>SevenMentor</strong> in association with<br>
+                IIT Bombay &amp; MeitY, Government of India
+              </div>
+            </div>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-muted);line-height:1.65;margin-bottom:1rem">
+            Covers core AWS services including EC2, S3, Lambda, IAM, VPC, and cloud deployment strategies. Hands-on with cloud architecture, scalability, and security fundamentals.
+          </p>
+          <div class="cert-card-footer">
+            <span class="cert-card-date">Jun 2025</span>
+            <div style="display:flex;gap:.5rem">
+              <span class="cert-card-badge cert-card-badge--verified">✓ Verified</span>
+              <span class="cert-card-badge cert-card-badge--govt">Govt. of India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CCNA -->
+        <div class="cert-card reveal" data-delay="200">
+          <div class="cert-card-bg-icon">🌐</div>
+          <div class="cert-card-top">
+            <div class="cert-card-icon">🌐</div>
+            <div>
+              <div class="cert-card-name">CCNA — Networking</div>
+              <div class="cert-card-issuer">
+                <strong>SevenMentor</strong> in association with<br>
+                IIT Bombay &amp; MeitY, Government of India
+              </div>
+            </div>
+          </div>
+          <p style="font-size:.86rem;color:var(--ink-muted);line-height:1.65;margin-bottom:1rem">
+            Covers networking fundamentals, IP addressing, routing &amp; switching protocols, VLANs, WAN technologies, and network security concepts aligned with Cisco CCNA curriculum.
+          </p>
+          <div class="cert-card-footer">
+            <span class="cert-card-date">Jan 2026</span>
+            <div style="display:flex;gap:.5rem">
+              <span class="cert-card-badge cert-card-badge--verified">✓ Verified</span>
+              <span class="cert-card-badge cert-card-badge--govt">Govt. of India</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ACHIEVEMENTS ── -->
+  <section class="ach-page-section">
+    <div class="container">
+      <div class="sec-head ach-section-head reveal">
+        <p class="sec-eyebrow">Achievements</p>
+        <h2 class="sec-title">Research <span class="accent">Recognition</span></h2>
+      </div>
+
+      <div class="ach-cards-grid">
+
+        <!-- College Level -->
+        <div class="ach-big-card reveal" data-delay="0">
+          <div class="ach-big-card-top">
+            <div class="ach-medal">🏛️</div>
+            <div>
+              <div class="ach-big-card-title">Avishkar 2025 — College Level</div>
+              <div class="ach-big-card-event">Research Poster Presentation</div>
+            </div>
+          </div>
+          <p class="ach-big-card-desc">
+            Presented a research poster at the college-level round of <strong>Avishkar 2025</strong> — Maharashtra's prestigious inter-university research convention organized under the University of Pune. The presentation showcased original research work evaluated by academic experts.
+          </p>
+          <div class="ach-big-card-footer">
+            <span class="ach-tag">Research</span>
+            <span class="ach-tag">Poster</span>
+            <span class="ach-tag">2025</span>
+            <span class="ach-tag">Trinity Academy</span>
+          </div>
+        </div>
+
+        <!-- Zonal Level -->
+        <div class="ach-big-card reveal" data-delay="120">
+          <div class="ach-big-card-top">
+            <div class="ach-medal">🥇</div>
+            <div>
+              <div class="ach-big-card-title">Avishkar 2025 — Zonal Level</div>
+              <div class="ach-big-card-event">Advanced from College Round</div>
+            </div>
+          </div>
+          <p class="ach-big-card-desc">
+            After qualifying at the college level, advanced to represent Trinity Academy at the <strong>Zonal Level of Avishkar 2025</strong> — competing among top research presentations from multiple colleges across the zone. A significant recognition of research quality and presentation skills.
+          </p>
+          <div class="ach-big-card-footer">
+            <span class="ach-tag">Zonal Level</span>
+            <span class="ach-tag">Research</span>
+            <span class="ach-tag">2025</span>
+            <span class="ach-tag">Inter-University</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Designed &amp; built by <strong>Rohan Deshmukh</strong> · 2026 · <a href="index.html" style="color:rgba(255,255,255,.6)">← Back to Portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* ── CONFETTI on page load ── */
+    (function confetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#4F46E5','#818CF8','#F59E0B','#10B981','#EEF2FF','#FDE68A'];
+      const pieces = Array.from({length: 80}, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        w: 6 + Math.random() * 8,
+        h: 10 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * Math.PI * 2,
+        vx: (Math.random() - .5) * 1.5,
+        vy: 1.5 + Math.random() * 2.5,
+        vr: (Math.random() - .5) * .08,
+        alpha: 1,
+      }));
+
+      let frame = 0;
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          if (frame > 80) p.alpha = Math.max(0, p.alpha - .008);
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+          ctx.restore();
+        });
+        frame++;
+        if (frame < 200) requestAnimationFrame(draw);
+        else { ctx.clearRect(0,0,canvas.width,canvas.height); }
+      }
+      setTimeout(draw, 400);
+    })();
+
+    /* counter for stats strip */
+    (function pageCounters() {
+      const items = document.querySelectorAll('.stats-strip-num[data-target]');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          const target = parseInt(el.dataset.target, 10);
+          let current = 0;
+          const timer = setInterval(() => {
+            current = Math.min(current + 1, target);
+            el.textContent = current;
+            if (current >= target) clearInterval(timer);
+          }, 120);
+          observer.unobserve(el);
+        });
+      }, { threshold: .5 });
+      items.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

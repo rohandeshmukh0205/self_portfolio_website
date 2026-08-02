@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Work — Rohan Deshmukh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      min-height: 42vh;
+      display: flex; align-items: center;
+      padding: 8rem 2rem 4rem;
+      position: relative; overflow: hidden;
+      background: var(--white);
+    }
+    .page-hero-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(80px); opacity: 0.2; pointer-events: none;
+    }
+    .page-hero-blob-1 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #6EE7B7, #10B981);
+      top: -120px; right: -80px;
+      animation: morphBlob 9s ease-in-out infinite alternate;
+    }
+    .page-hero-blob-2 {
+      width: 320px; height: 320px;
+      background: radial-gradient(circle, #818CF8, #4F46E5);
+      bottom: -40px; left: -60px;
+      animation: morphBlob 7s ease-in-out infinite alternate-reverse;
+    }
+    .page-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+    }
+    .page-hero-back {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .82rem; font-weight: 600; color: var(--indigo);
+      margin-bottom: 1.4rem; transition: gap .2s;
+    }
+    .page-hero-back:hover { gap: .8rem; }
+    .page-hero-back svg { width: 16px; height: 16px; }
+    .page-hero-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem; color: var(--green);
+      letter-spacing: .14em; text-transform: uppercase; margin-bottom: .5rem;
+    }
+    .page-hero-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
+      color: var(--ink); margin-bottom: 1rem;
+    }
+    .page-hero-title span { color: var(--green); }
+    .page-hero-sub {
+      color: var(--ink-muted); font-size: 1rem; max-width: 560px; line-height: 1.7;
+    }
+
+    /* ── NOW WORKING STATUS BANNER ── */
+    .now-working-banner {
+      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+      border: 1.5px solid rgba(16,185,129,.3);
+      border-radius: 14px;
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 20px rgba(16,185,129,.12);
+      flex-wrap: wrap;
+    }
+    .now-working-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green); flex-shrink: 0;
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+    .now-working-text {
+      font-size: .9rem; font-weight: 600; color: #065F46;
+    }
+    .now-working-text span { color: #059669; }
+
+    /* ── COMPANY SECTION ── */
+    .company-section { padding: 4rem 2rem 6rem; background: var(--bg-alt); }
+    .company-section .container { max-width: 1100px; margin: 0 auto; }
+
+    .company-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 4rem;
+    }
+
+    /* company header strip */
+    .company-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F2027 100%);
+      padding: 2.5rem 2.5rem 2rem;
+      position: relative; overflow: hidden;
+    }
+    .company-header-pattern {
+      position: absolute; inset: 0; opacity: .04;
+      background-image: radial-gradient(circle at 2px 2px, #fff 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+    .company-header-inner { position: relative; z-index: 1; }
+    .company-status-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(16,185,129,.15);
+      border: 1px solid rgba(16,185,129,.3);
+      border-radius: 99px; padding: .3rem .9rem;
+      font-size: .75rem; font-weight: 600; color: #6EE7B7;
+      margin-bottom: 1.2rem;
+    }
+    .company-status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #10B981;
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+    .company-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800;
+      color: #fff; letter-spacing: -.02em; margin-bottom: .4rem;
+    }
+    .company-tagline { font-size: .9rem; color: rgba(255,255,255,.5); margin-bottom: 1.5rem; }
+    .company-meta-row {
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .company-meta-item {
+      display: flex; align-items: center; gap: .4rem;
+      font-size: .8rem; color: rgba(255,255,255,.6);
+    }
+    .company-meta-item svg { width: 14px; height: 14px; opacity: .7; }
+    .company-meta-item strong { color: rgba(255,255,255,.85); }
+
+    /* company body */
+    .company-body { padding: 2.5rem; }
+    .company-grid {
+      display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start;
+      margin-bottom: 2.5rem;
+    }
+    .company-about-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem; font-weight: 800; color: var(--ink);
+      margin-bottom: .9rem;
+    }
+    .company-about-text {
+      font-size: .9rem; color: var(--ink-muted); line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .company-quick-facts { display: flex; flex-direction: column; gap: .8rem; }
+    .company-fact {
+      display: flex; align-items: flex-start; gap: .8rem;
+      background: var(--bg-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: .85rem 1rem;
+    }
+    .company-fact-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .company-fact-label { font-size: .72rem; color: var(--ink-light); text-transform: uppercase; letter-spacing: .06em; }
+    .company-fact-val { font-size: .88rem; font-weight: 600; color: var(--ink); }
+
+    /* ── PROJECT: SWACCHRAILWAYS ── */
+    .project-section { padding: 0 2rem 5rem; background: var(--bg-alt); }
+    .project-section .container { max-width: 1100px; margin: 0 auto; }
+
+    .project-big-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* project header */
+    .project-header {
+      background: linear-gradient(135deg, #EA580C 0%, #9A3412 50%, #7C2D12 100%);
+      padding: 2.5rem;
+      position: relative; overflow: hidden;
+    }
+    .project-header-pattern {
+      position: absolute; inset: 0; opacity: .06;
+      background-image: linear-gradient(45deg, #fff 25%, transparent 25%),
+                        linear-gradient(-45deg, #fff 25%, transparent 25%);
+      background-size: 20px 20px;
+    }
+    .project-header-inner { position: relative; z-index: 1; }
+    .project-status-pill {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 99px; padding: .3rem .9rem;
+      font-size: .75rem; font-weight: 600; color: rgba(255,255,255,.9);
+      margin-bottom: 1.2rem;
+    }
+    .project-status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: #FCD34D;
+      animation: livePulse 1.8s ease-in-out infinite;
+    }
+    .project-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800;
+      color: #fff; letter-spacing: -.02em; margin-bottom: .4rem;
+    }
+    .project-subtitle { font-size: .95rem; color: rgba(255,255,255,.65); margin-bottom: 1.5rem; }
+    .project-tech-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .project-tech-chip {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.2);
+      color: rgba(255,255,255,.9);
+      padding: .25rem .75rem; border-radius: 99px;
+      font-size: .75rem; font-weight: 600;
+    }
+
+    /* project body */
+    .project-body { padding: 2.5rem; }
+    .project-desc-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem; font-weight: 800; color: var(--ink);
+      margin-bottom: .8rem;
+    }
+    .project-desc-text {
+      font-size: .9rem; color: var(--ink-muted); line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    /* feature grid */
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.2rem; margin-bottom: 2.5rem;
+    }
+    .feature-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.3rem;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+    }
+    .feature-card:hover {
+      border-color: rgba(234,88,12,.3);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(234,88,12,.1);
+    }
+    .feature-card-icon {
+      font-size: 1.4rem; margin-bottom: .6rem; display: block;
+    }
+    .feature-card-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .88rem; font-weight: 700; color: var(--ink); margin-bottom: .35rem;
+    }
+    .feature-card-desc { font-size: .78rem; color: var(--ink-muted); line-height: 1.6; }
+
+    /* architecture diagram */
+    .arch-section { margin-bottom: 2.5rem; }
+    .arch-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 1.2rem;
+    }
+    .arch-flow {
+      display: flex; align-items: center; gap: 0;
+      flex-wrap: wrap; gap: .6rem;
+    }
+    .arch-node {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 12px; padding: .7rem 1.1rem;
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .8rem; font-weight: 600; color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      transition: border-color .25s, box-shadow .25s;
+      white-space: nowrap;
+    }
+    .arch-node:hover { border-color: var(--indigo); box-shadow: 0 4px 16px rgba(79,70,229,.15); }
+    .arch-node span { font-size: 1rem; }
+    .arch-arrow {
+      color: var(--ink-light); font-size: 1.1rem; flex-shrink: 0;
+    }
+    .arch-node--highlight {
+      background: var(--indigo); color: #fff;
+      border-color: var(--indigo);
+    }
+
+    /* contributions list */
+    .contrib-list { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .contrib-list li {
+      display: flex; align-items: flex-start; gap: .8rem;
+      font-size: .9rem; color: var(--ink-muted); line-height: 1.65;
+      padding: .85rem 1rem;
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px;
+      transition: border-color .2s, transform .2s;
+    }
+    .contrib-list li:hover { border-color: rgba(234,88,12,.25); transform: translateX(4px); }
+    .contrib-list li::before {
+      content: '▸'; color: #EA580C; font-size: .75rem;
+      flex-shrink: 0; margin-top: .3rem;
+    }
+    .contrib-list li strong { color: var(--ink); }
+
+    @media (max-width: 760px) {
+      .company-grid { grid-template-columns: 1fr; }
+      .company-body, .project-body { padding: 1.5rem; }
+      .company-header, .project-header { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">RD<span class="logo-dot">.</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#experience">Experience</a></li>
+        <li><a href="index.html#projects">Projects</a></li>
+        <li><a href="index.html#education">Education</a></li>
+        <li><a href="certifications.html">Certs</a></li>
+        <li><a href="work.html" class="active">Work</a></li>
+      </ul>
+      <a href="mailto:rohansureshdeshmukh385@gmail.com" class="nav-cta">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- ── PAGE HERO ── -->
+  <div class="page-hero">
+    <div class="page-hero-blob page-hero-blob-1"></div>
+    <div class="page-hero-blob page-hero-blob-2"></div>
+    <div class="page-hero-inner">
+      <a href="index.html" class="page-hero-back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to Portfolio
+      </a>
+      <p class="page-hero-eyebrow">Work Experience</p>
+      <h1 class="page-hero-title">Where I Build<br><span>Real Things</span></h1>
+      <p class="page-hero-sub">Currently working at Sarva Suvidhaen Pvt. Ltd. as a Software Developer (Flutter), building SwachhRailways — an offline-first Flutter app for Indian railway station cleanliness monitoring.</p>
+    </div>
+  </div>
+
+  <!-- ── COMPANY SECTION ── -->
+  <section class="company-section">
+    <div class="container">
+
+      <!-- Now working banner -->
+      <div class="now-working-banner reveal">
+        <div class="now-working-dot"></div>
+        <div class="now-working-text">
+          Currently working at <span>Sarva Suvidhaen Pvt. Ltd.</span> — Software Developer (Flutter) · Oct 2025 – Jun 2026
+        </div>
+      </div>
+
+      <!-- Company Card -->
+      <div class="company-card reveal">
+        <div class="company-header">
+          <div class="company-header-pattern"></div>
+          <div class="company-header-inner">
+            <div class="company-status-pill">
+              <span class="company-status-dot"></span>
+              Currently Working Here
+            </div>
+            <div class="company-name">Sarva Suvidhaen Private Limited</div>
+            <div class="company-tagline">Technology solutions for civic &amp; public service infrastructure</div>
+            <div class="company-meta-row">
+              <div class="company-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <strong>Remote</strong>&nbsp;· India
+              </div>
+              <div class="company-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                <strong>Private Limited</strong>&nbsp;· Software / Civic Tech
+              </div>
+              <div class="company-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <strong>Oct 2025 – Jun 2026</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="company-body">
+          <div class="company-grid">
+            <div>
+              <div class="company-about-title">About the Company</div>
+              <p class="company-about-text">Sarva Suvidhaen Pvt. Ltd. is a software company focused on building civic and public-service technology solutions. The company develops applications for government and public infrastructure domains, emphasizing real-world usability, offline capability, and scalability across India's diverse connectivity landscape.</p>
+              <p class="company-about-text">As a Software Developer (Flutter), I've been embedded in a cross-functional Agile team, contributing across the full software development lifecycle — from architecture decisions and sprint planning to production deployments and bug resolution.</p>
+            </div>
+            <div class="company-quick-facts">
+              <div class="company-fact">
+                <div class="company-fact-icon">💼</div>
+                <div>
+                  <div class="company-fact-label">Role</div>
+                  <div class="company-fact-val">Software Developer (Flutter)</div>
+                </div>
+              </div>
+              <div class="company-fact">
+                <div class="company-fact-icon">📅</div>
+                <div>
+                  <div class="company-fact-label">Duration</div>
+                  <div class="company-fact-val">Oct 2025 – Jun 2026 (6 months)</div>
+                </div>
+              </div>
+              <div class="company-fact">
+                <div class="company-fact-icon">🏠</div>
+                <div>
+                  <div class="company-fact-label">Mode</div>
+                  <div class="company-fact-val">Remote</div>
+                </div>
+              </div>
+              <div class="company-fact">
+                <div class="company-fact-icon">🔧</div>
+                <div>
+                  <div class="company-fact-label">Primary Stack</div>
+                  <div class="company-fact-val">Flutter · Dart · Firebase · Hive</div>
+                </div>
+              </div>
+              <div class="company-fact">
+                <div class="company-fact-icon">🐛</div>
+                <div>
+                  <div class="company-fact-label">Production Bugs Fixed</div>
+                  <div class="company-fact-val">35+ resolved</div>
+                </div>
+              </div>
+              <div class="company-fact">
+                <div class="company-fact-icon">🔄</div>
+                <div>
+                  <div class="company-fact-label">Methodology</div>
+                  <div class="company-fact-val">Agile / Scrum · Bi-weekly sprints</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PROJECT: SWACCHRAILWAYS ── -->
+  <section class="project-section">
+    <div class="container">
+
+      <div class="sec-head reveal" style="margin-bottom:2rem">
+        <p class="sec-eyebrow" style="color:var(--green)">Current Project</p>
+        <h2 class="sec-title">Now Working <span class="accent">On</span></h2>
+      </div>
+
+      <div class="project-big-card reveal">
+
+        <!-- Project Header -->
+        <div class="project-header">
+          <div class="project-header-pattern"></div>
+          <div class="project-header-inner">
+            <div class="project-status-pill">
+              <span class="project-status-dot"></span>
+              Active Development
+            </div>
+            <div class="project-name">SwachhRailways 🚂</div>
+            <div class="project-subtitle">Flutter-based Station Cleanliness Rating &amp; Reporting App · Indian Railways</div>
+            <div class="project-tech-row">
+              <span class="project-tech-chip">Flutter</span>
+              <span class="project-tech-chip">Dart</span>
+              <span class="project-tech-chip">Firebase</span>
+              <span class="project-tech-chip">Hive</span>
+              <span class="project-tech-chip">connectivity_plus</span>
+              <span class="project-tech-chip">Offline-first</span>
+              <span class="project-tech-chip">REST API</span>
+              <span class="project-tech-chip">Role-based Auth</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Body -->
+        <div class="project-body">
+
+          <div class="project-desc-title">What is SwachhRailways?</div>
+          <p class="project-desc-text">
+            SwachhRailways is a Flutter mobile application built for the Indian Railways ecosystem to monitor and rate cleanliness conditions at railway stations across India. Citizens and field officers use the app to submit cleanliness reports, upload media evidence, and track historical ratings — even in areas with poor or no internet connectivity.
+            <br><br>
+            The app implements a fully offline-first architecture, meaning reports and media can be captured and queued locally, then seamlessly synced to the backend when connectivity is restored — a critical requirement for remote and rural railway stations.
+          </p>
+
+          <!-- Features -->
+          <div class="project-desc-title" style="margin-bottom:1.2rem">Key Features I Built</div>
+          <div class="feature-grid">
+            <div class="feature-card reveal" data-delay="0">
+              <span class="feature-card-icon">📶</span>x
+              <div class="feature-card-title">Offline-First Architecture</div>
+              <div class="feature-card-desc">Reports and media queued locally using Hive when offline; auto-synced on connectivity restore via connectivity_plus and a singleton sync service.</div>
+            </div>
+            <div class="feature-card reveal" data-delay="60">
+              <span class="feature-card-icon">📸</span>
+              <div class="feature-card-title">Media Upload Queue</div>
+              <div class="feature-card-desc">Connectivity-aware upload manager that batches and retries media uploads, handles partial failures, and prevents duplicate submissions.</div>
+            </div>
+            <div class="feature-card reveal" data-delay="120">
+              <span class="feature-card-icon">🔐</span>
+              <div class="feature-card-title">Role-Based Permissions</div>
+              <div class="feature-card-desc">Separate flows for Citizens and Officers. The Officer role has elevated access to view aggregated reports, mark issues resolved, and generate summaries.</div>
+            </div>
+            <div class="feature-card reveal" data-delay="180">
+              <span class="feature-card-icon">⭐</span>
+              <div class="feature-card-title">Station Rating System</div>
+              <div class="feature-card-desc">Multi-dimension cleanliness rating (platforms, toilets, waiting areas) with historical trend tracking per station code.</div>
+            </div>
+            <div class="feature-card reveal" data-delay="240">
+              <span class="feature-card-icon">🔄</span>
+              <div class="feature-card-title">Smart Sync Engine</div>
+              <div class="feature-card-desc">5-file architecture using a background singleton service that watches network state and processes the upload queue with exponential backoff on failure.</div>
+            </div>
+            <div class="feature-card reveal" data-delay="300">
+              <span class="feature-card-icon">🐛</span>
+              <div class="feature-card-title">Production Bug Fixes</div>
+              <div class="feature-card-desc">Resolved critical issues including false-positive file rejection, role permission edge cases, and sync race conditions in multi-network environments.</div>
+            </div>
+          </div>
+
+          <!-- Architecture Flow -->
+          <div class="arch-section reveal">
+            <div class="arch-title">Offline Sync Architecture</div>
+            <div class="arch-flow">
+              <div class="arch-node"><span>📱</span> User Action</div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node"><span>🗃️</span> Hive Local DB</div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node arch-node--highlight"><span>🔄</span> Sync Service</div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node"><span>📶</span> connectivity_plus</div>
+              <div class="arch-arrow">→</div>
+              <div class="arch-node"><span>☁️</span> Firebase / REST API</div>
+            </div>
+            <p style="font-size:.78rem;color:var(--ink-light);margin-top:.8rem;font-family:'JetBrains Mono',monospace">
+              If offline → queue in Hive → Sync Service polls connectivity → uploads when online
+            </p>
+          </div>
+
+          <!-- Contributions -->
+          <div class="project-desc-title" style="margin-bottom:1rem">My Contributions</div>
+          <ul class="contrib-list reveal">
+            <li>Designed and implemented the <strong>5-file offline sync architecture</strong> using Hive, connectivity_plus, and a Singleton sync service pattern.</li>
+            <li>Built the <strong>connectivity-aware upload queue</strong> with retry logic, handling media files, reports, and metadata as atomic units.</li>
+            <li>Implemented <strong>role-based access control</strong> for Citizen and Officer flows — different UI, permissions, and data visibility per role.</li>
+            <li>Resolved a <strong>critical false-positive file rejection bug</strong> in the media validation pipeline that was silently dropping valid uploads.</li>
+            <li>Participated in <strong>20+ code reviews</strong>, contributing feedback on Flutter state management patterns and async handling.</li>
+            <li>Fixed <strong>35+ production bugs</strong> across the app, including sync race conditions, navigation edge cases, and Firebase rule mismatches.</li>
+            <li>Collaborated in <strong>bi-weekly Agile sprints</strong> — writing user stories, estimating effort, and demoing features to stakeholders.</li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>Designed &amp; built by <strong>Rohan Deshmukh</strong> · 2026 · <a href="index.html" style="color:rgba(255,255,255,.6)">← Back to Portfolio</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
