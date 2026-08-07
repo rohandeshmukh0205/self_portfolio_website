@@ -175,6 +175,37 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 });
 
 
+/* ── HAMBURGER MENU ── */
+(function hamburgerMenu() {
+  const btn = document.getElementById('hamburger');
+  const menu = document.getElementById('mobileMenu');
+  if (!btn || !menu) return;
+
+  btn.addEventListener('click', () => {
+    const isOpen = btn.classList.toggle('open');
+    menu.classList.toggle('open', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  /* close on link click */
+  menu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      btn.classList.remove('open');
+      menu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* close on outside click */
+  document.addEventListener('click', e => {
+    if (!btn.contains(e.target) && !menu.contains(e.target)) {
+      btn.classList.remove('open');
+      menu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+})();
+
 /* ── 8. PROJECT CARD TILT (subtle mouse parallax) ── */
 (function cardTilt() {
   const cards = document.querySelectorAll('.proj-card');
