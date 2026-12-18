@@ -1,573 +1,319 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Work — Rohan Deshmukh</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
-  <style>
-
-    /* ── PAGE HERO ── */
-    .page-hero {
-      min-height: 42vh;
-      display: flex; align-items: center;
-      padding: 8rem 2rem 4rem;
-      position: relative; overflow: hidden;
-      background: var(--white);
-    }
-    .page-hero-blob {
-      position: absolute; border-radius: 50%;
-      filter: blur(80px); opacity: 0.2; pointer-events: none;
-    }
-    .page-hero-blob-1 {
-      width: 460px; height: 460px;
-      background: radial-gradient(circle, #6EE7B7, #10B981);
-      top: -120px; right: -80px;
-      animation: morphBlob 9s ease-in-out infinite alternate;
-    }
-    .page-hero-blob-2 {
-      width: 320px; height: 320px;
-      background: radial-gradient(circle, #818CF8, #4F46E5);
-      bottom: -40px; left: -60px;
-      animation: morphBlob 7s ease-in-out infinite alternate-reverse;
-    }
-    .page-hero-inner {
-      position: relative; z-index: 1;
-      max-width: 1100px; margin: 0 auto; width: 100%;
-    }
-    .page-hero-back {
-      display: inline-flex; align-items: center; gap: .5rem;
-      font-size: .82rem; font-weight: 600; color: var(--indigo);
-      margin-bottom: 1.4rem; transition: gap .2s;
-    }
-    .page-hero-back:hover { gap: .8rem; }
-    .page-hero-back svg { width: 16px; height: 16px; }
-    .page-hero-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .72rem; color: var(--green);
-      letter-spacing: .14em; text-transform: uppercase; margin-bottom: .5rem;
-    }
-    .page-hero-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2.2rem, 5vw, 4rem);
-      font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
-      color: var(--ink); margin-bottom: 1rem;
-    }
-    .page-hero-title span { color: var(--green); }
-    .page-hero-sub {
-      color: var(--ink-muted); font-size: 1rem; max-width: 560px; line-height: 1.7;
-    }
-
-    /* ── NOW WORKING STATUS BANNER ── */
-    .now-working-banner {
-      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
-      border: 1.5px solid rgba(16,185,129,.3);
-      border-radius: 14px;
-      padding: 1rem 1.5rem;
-      display: flex; align-items: center; gap: 1rem;
-      margin-bottom: 3rem;
-      box-shadow: 0 4px 20px rgba(16,185,129,.12);
-      flex-wrap: wrap;
-    }
-    .now-working-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--green); flex-shrink: 0;
-      animation: livePulse 1.8s ease-in-out infinite;
-    }
-    .now-working-text {
-      font-size: .9rem; font-weight: 600; color: #065F46;
-    }
-    .now-working-text span { color: #059669; }
-
-    /* ── COMPANY SECTION ── */
-    .company-section { padding: 4rem 2rem 6rem; background: var(--bg-alt); }
-    .company-section .container { max-width: 1100px; margin: 0 auto; }
-
-    .company-card {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 4rem;
-    }
-
-    /* company header strip */
-    .company-header {
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 60%, #0F2027 100%);
-      padding: 2.5rem 2.5rem 2rem;
-      position: relative; overflow: hidden;
-    }
-    .company-header-pattern {
-      position: absolute; inset: 0; opacity: .04;
-      background-image: radial-gradient(circle at 2px 2px, #fff 1px, transparent 0);
-      background-size: 28px 28px;
-    }
-    .company-header-inner { position: relative; z-index: 1; }
-    .company-status-pill {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: rgba(16,185,129,.15);
-      border: 1px solid rgba(16,185,129,.3);
-      border-radius: 99px; padding: .3rem .9rem;
-      font-size: .75rem; font-weight: 600; color: #6EE7B7;
-      margin-bottom: 1.2rem;
-    }
-    .company-status-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #10B981;
-      animation: livePulse 1.8s ease-in-out infinite;
-    }
-    .company-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800;
-      color: #fff; letter-spacing: -.02em; margin-bottom: .4rem;
-    }
-    .company-tagline { font-size: .9rem; color: rgba(255,255,255,.5); margin-bottom: 1.5rem; }
-    .company-meta-row {
-      display: flex; gap: 1.5rem; flex-wrap: wrap;
-    }
-    .company-meta-item {
-      display: flex; align-items: center; gap: .4rem;
-      font-size: .8rem; color: rgba(255,255,255,.6);
-    }
-    .company-meta-item svg { width: 14px; height: 14px; opacity: .7; }
-    .company-meta-item strong { color: rgba(255,255,255,.85); }
-
-    /* company body */
-    .company-body { padding: 2.5rem; }
-    .company-grid {
-      display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: start;
-      margin-bottom: 2.5rem;
-    }
-    .company-about-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem; font-weight: 800; color: var(--ink);
-      margin-bottom: .9rem;
-    }
-    .company-about-text {
-      font-size: .9rem; color: var(--ink-muted); line-height: 1.75;
-      margin-bottom: 1rem;
-    }
-    .company-quick-facts { display: flex; flex-direction: column; gap: .8rem; }
-    .company-fact {
-      display: flex; align-items: flex-start; gap: .8rem;
-      background: var(--bg-alt); border: 1px solid var(--border);
-      border-radius: 10px; padding: .85rem 1rem;
-    }
-    .company-fact-icon { font-size: 1.1rem; flex-shrink: 0; }
-    .company-fact-label { font-size: .72rem; color: var(--ink-light); text-transform: uppercase; letter-spacing: .06em; }
-    .company-fact-val { font-size: .88rem; font-weight: 600; color: var(--ink); }
-
-    /* ── PROJECT: SWACCHRAILWAYS ── */
-    .project-section { padding: 0 2rem 5rem; background: var(--bg-alt); }
-    .project-section .container { max-width: 1100px; margin: 0 auto; }
-
-    .project-big-card {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow-md);
-    }
-
-    /* project header */
-    .project-header {
-      background: linear-gradient(135deg, #EA580C 0%, #9A3412 50%, #7C2D12 100%);
-      padding: 2.5rem;
-      position: relative; overflow: hidden;
-    }
-    .project-header-pattern {
-      position: absolute; inset: 0; opacity: .06;
-      background-image: linear-gradient(45deg, #fff 25%, transparent 25%),
-                        linear-gradient(-45deg, #fff 25%, transparent 25%);
-      background-size: 20px 20px;
-    }
-    .project-header-inner { position: relative; z-index: 1; }
-    .project-status-pill {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: rgba(255,255,255,.12);
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 99px; padding: .3rem .9rem;
-      font-size: .75rem; font-weight: 600; color: rgba(255,255,255,.9);
-      margin-bottom: 1.2rem;
-    }
-    .project-status-dot {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: #FCD34D;
-      animation: livePulse 1.8s ease-in-out infinite;
-    }
-    .project-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800;
-      color: #fff; letter-spacing: -.02em; margin-bottom: .4rem;
-    }
-    .project-subtitle { font-size: .95rem; color: rgba(255,255,255,.65); margin-bottom: 1.5rem; }
-    .project-tech-row { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .project-tech-chip {
-      background: rgba(255,255,255,.15);
-      border: 1px solid rgba(255,255,255,.2);
-      color: rgba(255,255,255,.9);
-      padding: .25rem .75rem; border-radius: 99px;
-      font-size: .75rem; font-weight: 600;
-    }
-
-    /* project body */
-    .project-body { padding: 2.5rem; }
-    .project-desc-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem; font-weight: 800; color: var(--ink);
-      margin-bottom: .8rem;
-    }
-    .project-desc-text {
-      font-size: .9rem; color: var(--ink-muted); line-height: 1.75;
-      margin-bottom: 2rem;
-    }
-
-    /* feature grid */
-    .feature-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1.2rem; margin-bottom: 2.5rem;
-    }
-    .feature-card {
-      background: var(--bg-alt);
-      border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.3rem;
-      transition: border-color .25s, transform .25s, box-shadow .25s;
-    }
-    .feature-card:hover {
-      border-color: rgba(234,88,12,.3);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(234,88,12,.1);
-    }
-    .feature-card-icon {
-      font-size: 1.4rem; margin-bottom: .6rem; display: block;
-    }
-    .feature-card-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: .88rem; font-weight: 700; color: var(--ink); margin-bottom: .35rem;
-    }
-    .feature-card-desc { font-size: .78rem; color: var(--ink-muted); line-height: 1.6; }
-
-    /* architecture diagram */
-    .arch-section { margin-bottom: 2.5rem; }
-    .arch-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1rem; font-weight: 800; color: var(--ink); margin-bottom: 1.2rem;
-    }
-    .arch-flow {
-      display: flex; align-items: center; gap: 0;
-      flex-wrap: wrap; gap: .6rem;
-    }
-    .arch-node {
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: 12px; padding: .7rem 1.1rem;
-      display: flex; align-items: center; gap: .5rem;
-      font-size: .8rem; font-weight: 600; color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      transition: border-color .25s, box-shadow .25s;
-      white-space: nowrap;
-    }
-    .arch-node:hover { border-color: var(--indigo); box-shadow: 0 4px 16px rgba(79,70,229,.15); }
-    .arch-node span { font-size: 1rem; }
-    .arch-arrow {
-      color: var(--ink-light); font-size: 1.1rem; flex-shrink: 0;
-    }
-    .arch-node--highlight {
-      background: var(--indigo); color: #fff;
-      border-color: var(--indigo);
-    }
-
-    /* contributions list */
-    .contrib-list { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
-    .contrib-list li {
-      display: flex; align-items: flex-start; gap: .8rem;
-      font-size: .9rem; color: var(--ink-muted); line-height: 1.65;
-      padding: .85rem 1rem;
-      background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px;
-      transition: border-color .2s, transform .2s;
-    }
-    .contrib-list li:hover { border-color: rgba(234,88,12,.25); transform: translateX(4px); }
-    .contrib-list li::before {
-      content: '▸'; color: #EA580C; font-size: .75rem;
-      flex-shrink: 0; margin-top: .3rem;
-    }
-    .contrib-list li strong { color: var(--ink); }
-
-    @media (max-width: 760px) {
-      .company-grid { grid-template-columns: 1fr; }
-      .company-body, .project-body { padding: 1.5rem; }
-      .company-header, .project-header { padding: 1.8rem; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- NAV -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a class="logo" href="index.html">RD<span class="logo-dot">.</span></a>
-      <ul class="nav-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#projects">Projects</a></li>
-        <li><a href="index.html#education">Education</a></li>
-        <li><a href="certifications.html">Courses</a></li>
-        <li><a href="work.html" class="active">Work</a></li>
-      </ul>
-      <a href="mailto:rohansureshdeshmukh385@gmail.com" class="nav-cta">Hire Me</a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Work — Rohan Deshmukh</title>
+    <link rel="icon" type="image/png" href="assets/Cluster_Hub.png.png">
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+    <nav>
+      <a class="logo" href="index.html">RD<i>.</i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <ul class="mobile-links">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#experience">Experience</a></li>
-        <li><a href="index.html#projects">Projects</a></li>
-        <li><a href="index.html#education">Education</a></li>
-        <li><a href="certifications.html">Certs ↗</a></li>
-        <li><a href="work.html">Work ↗</a></li>
-        <li><a href="index.html#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- ── PAGE HERO ── -->
-  <div class="page-hero">
-    <div class="page-hero-blob page-hero-blob-1"></div>
-    <div class="page-hero-blob page-hero-blob-2"></div>
-    <div class="page-hero-inner">
-      <a href="index.html" class="page-hero-back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
-        Back to Portfolio
-      </a>
-      <p class="page-hero-eyebrow">Work Experience</p>
-      <h1 class="page-hero-title">Where I Build<br><span>Real Things</span></h1>
-      <p class="page-hero-sub">Currently working at Sarva Suvidhaen Pvt. Ltd. as a Software Developer (Flutter), building SwachhRailways — a Flutter app for Indian railway station cleanliness monitoring.</p>
-    </div>
-  </div>
-
-  <!-- ── COMPANY SECTION ── -->
-  <section class="company-section">
-    <div class="container">
-
-      <!-- Now working banner -->
-      <div class="now-working-banner reveal">
-        <div class="now-working-dot"></div>
-        <div class="now-working-text">
-          Currently working at <span>Sarva Suvidhaen Pvt. Ltd.</span> — Software Developer (Flutter) · Oct 2025 – Present
-        </div>
+      <div class="links" id="menu">
+        <a href="index.html#about">About</a><a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a>
+        <a href="index.html#education">Education</a><a href="work.html" data-p="work">Work</a>
+        <a href="certifications.html" data-p="certs">Courses</a>
+        <a href="index.html#contact">Contact</a>
       </div>
+    </nav>
+    <header class="pg">
+      <a class="sm" href="index.html" style="color: var(--sky); font-weight: 600"
+        >← Back to portfolio</a
+      >
+      <h1>Where I build real things</h1>
+      <p class="sub">
+        I work at Sarva Suvidhaen Pvt. Ltd. on SwachhRailways, a Flutter app for Indian railway
+        station cleanliness monitoring.
+      </p>
+    </header>
 
-      <!-- Company Card -->
-      <div class="company-card reveal">
-        <div class="company-header">
-          <div class="company-header-pattern"></div>
-          <div class="company-header-inner">
-            <div class="company-status-pill">
-              <span class="company-status-dot"></span>
-              Currently Working Here
-            </div>
-            <div class="company-name">Sarva Suvidhaen Private Limited</div>
-            <div class="company-tagline">Technology solutions for civic &amp; public service infrastructure</div>
-            <div class="company-meta-row">
-              <div class="company-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <strong>Remote</strong>&nbsp;· India
-              </div>
-              <div class="company-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
-                <strong>Private Limited</strong>&nbsp;· Software / Civic Tech
-              </div>
-              <div class="company-meta-item">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                <strong>Oct 2025 – Present</strong>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="company-body">
-          <div class="company-grid">
-            <div>
-              <div class="company-about-title">About the Company</div>
-              <p class="company-about-text">Sarva Suvidhaen Pvt. Ltd. is a software company focused on building civic and public-service technology solutions. The company develops applications for government and public infrastructure domains, emphasizing real-world usability, offline capability, and scalability across India's diverse connectivity landscape.</p>
-              <p class="company-about-text">As a Software Developer (Flutter), I've been embedded in a cross-functional Agile team, contributing across the full software development lifecycle — from architecture decisions and sprint planning to production deployments and bug resolution.</p>
-            </div>
-            <div class="company-quick-facts">
-              <div class="company-fact">
-                <div class="company-fact-icon">💼</div>
-                <div>
-                  <div class="company-fact-label">Role</div>
-                  <div class="company-fact-val">Software Developer (Flutter)</div>
-                </div>
-              </div>
-              <div class="company-fact">
-                <div class="company-fact-icon">📅</div>
-                <div>
-                  <div class="company-fact-label">Duration</div>
-                  <div class="company-fact-val">Oct 2025 – Present (6 months Internship)</div>
-                </div>
-              </div>
-              <div class="company-fact">
-                <div class="company-fact-icon">🏠</div>
-                <div>
-                  <div class="company-fact-label">Mode</div>
-                  <div class="company-fact-val">Remote</div>
-                </div>
-              </div>
-              <div class="company-fact">
-                <div class="company-fact-icon">🔧</div>
-                <div>
-                  <div class="company-fact-label">Primary Stack</div>
-                  <div class="company-fact-val">Flutter · Dart · Firebase · Hive</div>
-                </div>
-              </div>
-              <div class="company-fact">
-                <div class="company-fact-icon">🐛</div>
-                <div>
-                  <div class="company-fact-label">Production Bugs Fixed</div>
-                  <div class="company-fact-val">35+ resolved</div>
-                </div>
-              </div>
-              <div class="company-fact">
-                <div class="company-fact-icon">🔄</div>
-                <div>
-                  <div class="company-fact-label">Methodology</div>
-                  <div class="company-fact-val">Agile / Scrum · Bi-weekly sprints</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section class="alt">
+      <div class="banner rv">
+        <i class="live"></i>Software Developer at Sarva Suvidhaen Pvt. Ltd. · Apr 2026 – Dec 2026
       </div>
-
-    </div>
-  </section>
-
-  <!-- ── PROJECT: SWACCHRAILWAYS ── -->
-  <section class="project-section">
-    <div class="container">
-
-      <div class="sec-head reveal" style="margin-bottom:2rem">
-        <p class="sec-eyebrow" style="color:var(--green)">Current Project</p>
-        <h2 class="sec-title">Now Working <span class="accent">On</span></h2>
-      </div>
-
-      <div class="project-big-card reveal">
-
-        <!-- Project Header -->
-        <div class="project-header">
-          <div class="project-header-pattern"></div>
-          <div class="project-header-inner">
-            <div class="project-status-pill">
-              <span class="project-status-dot"></span>
-              Active Development
-            </div>
-            <div class="project-name">SwachhRailways 🚂</div>
-            <div class="project-subtitle">Flutter-based Station Cleanliness Rating &amp; Reporting App · Indian Railways</div>
-            <div class="project-tech-row">
-              <span class="project-tech-chip">Flutter</span>
-              <span class="project-tech-chip">Dart</span>
-              <span class="project-tech-chip">Firebase</span>
-              <span class="project-tech-chip">Hive</span>
-              <span class="project-tech-chip">connectivity_plus</span>
-              <span class="project-tech-chip">REST API</span>
-              <span class="project-tech-chip">Role-based Auth</span>
-            </div>
-          </div>
+      <div class="co rv">
+        <div class="coh">
+          <span class="pill"><i class="live"></i>Apr 2026 – Dec 2026</span>
+          <h2 style="margin-top: 0.8rem">Sarva Suvidhaen Private Limited</h2>
+          <p>Technology solutions for civic and public service infrastructure · Remote, India</p>
         </div>
-
-        <!-- Project Body -->
-        <div class="project-body">
-
-          <div class="project-desc-title">What is SwachhRailways?</div>
-          <p class="project-desc-text">
-            SwachhRailways is a Flutter mobile application built for the Indian Railways ecosystem to monitor and rate cleanliness conditions at railway stations across India. Citizens and field officers use the app to submit cleanliness reports, upload media evidence, and track historical ratings — even in areas with poor or no internet connectivity.
-            <br><br>
-            The app implements a fully offline & online functional architecture, meaning reports and media can be captured and queued locally, then seamlessly synced to the backend when connectivity is restored — a critical requirement for remote and rural railway stations.
-          </p>
-
-          <!-- Features -->
-          <div class="project-desc-title" style="margin-bottom:1.2rem">Key Features I Built</div>
-          <div class="feature-grid">
-            <div class="feature-card reveal" data-delay="0">
-              <span class="feature-card-icon">📶</span>
-              <div class="feature-card-title">Offline/Online Architecture</div>
-              <div class="feature-card-desc">Reports and media queued locally using Hive when offline; auto-synced on connectivity restore via connectivity_plus and a singleton sync service.</div>
-            </div>
-            <div class="feature-card reveal" data-delay="60">
-              <span class="feature-card-icon">📸</span>
-              <div class="feature-card-title">Media Upload Queue</div>
-              <div class="feature-card-desc">Connectivity-aware upload manager that batches and retries media uploads, handles partial failures, and prevents duplicate submissions.</div>
-            </div>
-            <div class="feature-card reveal" data-delay="120">
-              <span class="feature-card-icon">🔐</span>
-              <div class="feature-card-title">Role-Based Permissions</div>
-              <div class="feature-card-desc">Separate flows for Citizens and Officers. The Officer role has elevated access to view aggregated reports, mark issues resolved, and generate summaries.</div>
-            </div>
-            <div class="feature-card reveal" data-delay="180">
-              <span class="feature-card-icon">⭐</span>
-              <div class="feature-card-title">Station Rating System</div>
-              <div class="feature-card-desc">Multi-dimension cleanliness rating (platforms, toilets, waiting areas) with historical trend tracking per station code.</div>
-            </div>
-            <div class="feature-card reveal" data-delay="240">
-              <span class="feature-card-icon">🔄</span>
-              <div class="feature-card-title">Smart Sync Engine</div>
-              <div class="feature-card-desc">5-file architecture using a background singleton service that watches network state and processes the upload queue with exponential backoff on failure.</div>
-            </div>
-            <div class="feature-card reveal" data-delay="300">
-              <span class="feature-card-icon">🐛</span>
-              <div class="feature-card-title">Production Bug Fixes</div>
-              <div class="feature-card-desc">Resolved critical issues including false-positive file rejection, role permission edge cases, and sync race conditions in multi-network environments.</div>
-            </div>
-          </div>
-
-          <!-- Architecture Flow -->
-          <div class="arch-section reveal">
-            <div class="arch-title">Offline Sync Architecture</div>
-            <div class="arch-flow">
-              <div class="arch-node"><span>📱</span> User Action</div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-node"><span>🗃️</span> Hive Local DB</div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-node arch-node--highlight"><span>🔄</span> Sync Service</div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-node"><span>📶</span> connectivity_plus</div>
-              <div class="arch-arrow">→</div>
-              <div class="arch-node"><span>☁️</span> Firebase / REST API</div>
-            </div>
-            <p style="font-size:.78rem;color:var(--ink-light);margin-top:.8rem;font-family:'JetBrains Mono',monospace">
-              If offline → queue in Hive → Sync Service polls connectivity → uploads when online
+        <div class="cob">
+          <div>
+            <h3 style="margin-bottom: 0.6rem">About the company</h3>
+            <p>
+              Sarva Suvidhaen is a software company building civic and public-service technology. It
+              makes applications for government and public infrastructure, with a focus on
+              real-world usability, offline capability and scalability across India's uneven
+              connectivity.
+            </p>
+            <p>
+              As a Flutter developer I've worked inside a cross-functional Agile team across the
+              whole lifecycle, from architecture decisions and sprint planning to production
+              deployments and bug resolution.
             </p>
           </div>
-
-          <!-- Contributions -->
-          <div class="project-desc-title" style="margin-bottom:1rem">My Contributions</div>
-          <ul class="contrib-list reveal">
-            <li>Designed and implemented the <strong>5-file offline sync architecture</strong> using Hive, connectivity_plus, and a Singleton sync service pattern.</li>
-            <li>Built the <strong>connectivity-aware upload queue</strong> with retry logic, handling media files, reports, and metadata as atomic units.</li>
-            <li>Implemented <strong>role-based access control</strong> for Citizen and Officer flows — different UI, permissions, and data visibility per role.</li>
-            <li>Resolved a <strong>critical false-positive file rejection bug</strong> in the media validation pipeline that was silently dropping valid uploads.</li>
-            <li>Participated in <strong>20+ code reviews</strong>, contributing feedback on Flutter state management patterns and async handling.</li>
-            <li>Fixed <strong>35+ production bugs</strong> across the app, including sync race conditions, navigation edge cases, and Firebase rule mismatches.</li>
-            <li>Collaborated in <strong>bi-weekly Agile sprints</strong> — writing user stories, estimating effort, and demoing features to stakeholders.</li>
-          </ul>
-
+          <div class="facts">
+            <div class="fact"><small>Role</small><b>Software Developer (Flutter)</b></div>
+            <div class="fact"><small>Mode</small><b>Remote</b></div>
+            <div class="fact">
+              <small>Primary stack</small><b>Flutter · Dart · Firebase · Hive</b>
+            </div>
+            <div class="fact"><small>Production bugs fixed</small><b>103+ resolved</b></div>
+            <div class="fact">
+              <small>Pull requests and reviews</small><b>317 PRs · 96 code reviews</b>
+            </div>
+            <div class="fact">
+              <small>Methodology</small><b>Agile / Scrum, bi-weekly sprints</b>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ── FOOTER ── -->
-  <footer>
-    <p>Designed &amp; built by <strong>Rohan Deshmukh</strong> · 2026 · <a href="index.html" style="color:rgba(255,255,255,.6)">← Back to Portfolio</a></p>
-  </footer>
+    <section>
+      <h2>Projects I worked on</h2>
+      <p class="sub">
+        Five repositories at Sarva Suvidhaen, with the pull requests I raised and the code reviews
+        I completed in each.
+      </p>
+      <div class="strip rv">
+        <div><b data-n="317">0</b><small>Pull requests raised</small></div>
+        <div><b data-n="96">0</b><small>Code reviews</small></div>
+        <div><b>103+</b><small>Production bugs fixed</small></div>
+        <div><b data-n="5">0</b><small>Repositories</small></div>
+      </div>
+      <div class="cgrid">
+        <div class="cc rv" data-tilt>
+          <span class="ico">🚉</span>
+          <h3>Swachh Railways</h3>
+          <div class="pv">Flutter app · 110 PRs · 54 code reviews</div>
+          <p>Station cleanliness rating app with offline sync, role-based flows and billing attendance.</p>
+          <span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Hive</span>
+        </div>
+        <div class="cc rv" data-tilt>
+          <span class="ico">📝</span>
+          <h3>Passenger Feedback Website</h3>
+          <div class="pv">Web app · 100 PRs · 62 code reviews</div>
+          <p>Railway passenger feedback form, moved from hardcoded station logic to a generic API-driven approach.</p>
+          <span class="tag">JavaScript</span><span class="tag">REST API</span>
+        </div>
+        <div class="cc rv" data-tilt>
+          <span class="ico">🛠️</span>
+          <h3>Vande Bharat Troubleshooting</h3>
+          <div class="pv">Flutter app · 95 PRs · 36 code reviews</div>
+          <p>Fault management app for Indian Railways technical staff, with S3-hosted procedure images.</p>
+          <span class="tag">Flutter</span><span class="tag">AWS S3</span>
+        </div>
+        <div class="cc rv" data-tilt>
+          <span class="ico">⚙️</span>
+          <h3>Swachh Railways Backend</h3>
+          <div class="pv">Backend · 6 PRs</div>
+          <p>Backend changes supporting the Swachh Railways app.</p>
+          <span class="tag">Backend</span><span class="tag">REST API</span>
+        </div>
+        <div class="cc rv" data-tilt>
+          <span class="ico">🚆</span>
+          <h3>RailOps</h3>
+          <div class="pv">6 PRs</div>
+          <p>Contributions to the RailOps codebase.</p>
+          <span class="tag">Railway operations</span>
+        </div>
+      </div>
+    </section>
 
-  <script src="script.js"></script>
-</body>
+    <section class="alt">
+      <h2>SwachhRailways</h2>
+      <p class="sub">
+        A Flutter app for the Indian Railways ecosystem. Citizens and field officers submit
+        cleanliness reports, upload photo evidence and track historical ratings, even where internet
+        is poor or missing. Reports and media queue on the device and sync when the connection
+        returns. Tap a layer to see how.
+      </p>
+      <div class="workgrid">
+        <div class="scene">
+          <div class="stack" id="stack">
+            <div
+              class="plate"
+              style="--i: 0"
+              data-t="A citizen or officer files a cleanliness report with photos."
+            >
+              <span>User action</span>
+            </div>
+            <div
+              class="plate"
+              style="--i: 1"
+              data-t="Reports and media are saved on the device first with Hive, so nothing is lost offline."
+            >
+              <span>Hive local DB</span>
+            </div>
+            <div
+              class="plate"
+              style="--i: 2"
+              data-t="A singleton sync service watches the queue and retries failed uploads with exponential backoff."
+            >
+              <span>Sync service</span>
+            </div>
+            <div
+              class="plate"
+              style="--i: 3"
+              data-t="connectivity_plus reports network changes and wakes the sync service the moment a signal returns."
+            >
+              <span>connectivity_plus</span>
+            </div>
+            <div
+              class="plate"
+              style="--i: 4"
+              data-t="Queued reports upload to Firebase or the REST API as atomic units, with duplicate submissions prevented."
+            >
+              <span>Firebase / REST</span>
+            </div>
+            <i class="packet"></i>
+          </div>
+        </div>
+        <div>
+          <p id="lay" class="laybox">
+            Reports travel up through five layers, from the user's tap to the cloud.
+          </p>
+          <span class="tag bl">Flutter</span><span class="tag bl">Dart</span>
+          <span class="tag bl">Firebase</span><span class="tag">Hive</span>
+          <span class="tag">connectivity_plus</span><span class="tag">REST API</span>
+          <span class="tag">Role-based auth</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key features I built</h2>
+      <p class="sub">The parts of the app I worked on most.</p>
+      <div class="fgrid">
+        <div class="feat rv" data-tilt>
+          <span>📶</span>
+          <h3>Offline and online architecture</h3>
+          <p>
+            Reports and media queue locally in Hive when offline and sync automatically when
+            connectivity returns.
+          </p>
+        </div>
+        <div class="feat rv" data-tilt>
+          <span>📸</span>
+          <h3>Media upload queue</h3>
+          <p>
+            A connectivity-aware manager that batches and retries uploads, handles partial failures
+            and prevents duplicates.
+          </p>
+        </div>
+        <div class="feat rv" data-tilt>
+          <span>🔐</span>
+          <h3>Role-based permissions</h3>
+          <p>
+            Separate flows for citizens and officers. Officers can view aggregated reports, mark
+            issues resolved and generate summaries.
+          </p>
+        </div>
+        <div class="feat rv" data-tilt>
+          <span>⭐</span>
+          <h3>Station rating system</h3>
+          <p>
+            Multi-dimension cleanliness ratings (platforms, toilets, waiting areas) with historical
+            trends per station code.
+          </p>
+        </div>
+        <div class="feat rv" data-tilt>
+          <span>🔄</span>
+          <h3>Smart sync engine</h3>
+          <p>
+            A five-file architecture with a background singleton service that watches the network
+            and works the upload queue with exponential backoff.
+          </p>
+        </div>
+        <div class="feat rv" data-tilt>
+          <span>🧾</span>
+          <h3>Monthly Billing Attendance</h3>
+          <p>
+            Pick a station and billing month, search or create employees, enter working days and
+            generate shift-wise attendance with validation of shift limits. Results show per
+            employee and download as Excel or PDF, with a shift-wise summary, sample previews and
+            email delivery.
+          </p>
+        </div>
+        <div class="feat rv" data-tilt>
+          <span>📄</span>
+          <h3>Station reports and PDFs</h3>
+          <p>
+            Added a quick-access button for monthly reports and improved the station PDF screen
+            with sample preview images, billing report previews and better error handling.
+          </p>
+        </div>
+        <div class="feat rv" data-tilt>
+          <span>🐛</span>
+          <h3>Production bug fixes</h3>
+          <p>
+            Fixed false-positive file rejection, role-permission edge cases and sync race conditions
+            across different networks.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt">
+      <h2>My contributions</h2>
+      <ul class="contrib">
+        <li>
+          Designed and implemented the <strong>5-file offline sync architecture</strong> with Hive,
+          connectivity_plus and a singleton sync service.
+        </li>
+        <li>
+          Built the <strong>connectivity-aware upload queue</strong> with retry logic, treating
+          media, reports and metadata as atomic units.
+        </li>
+        <li>
+          Implemented <strong>role-based access control</strong> for citizen and officer flows, with
+          different UI, permissions and data visibility.
+        </li>
+        <li>
+          Resolved a <strong>critical false-positive file rejection bug</strong> in the media
+          validation pipeline that was silently dropping valid uploads.
+        </li>
+        <li>
+          Developed and maintained <strong>7+ backend features</strong> in a live production
+          application.
+        </li>
+        <li>
+          Completed <strong>150+ code reviews</strong> across three codebases, giving feedback on
+          Flutter state management and async handling, and raised <strong>300+ pull
+          requests</strong> across five repositories.
+        </li>
+        <li>
+          Built the <strong>Monthly Billing Attendance</strong> screen and its API service,
+          including shift-wise splitting of working days, Excel and PDF export, and email delivery
+          of reports.
+        </li>
+        <li>
+          Fixed <strong>103+ production bugs</strong>, including sync race conditions, navigation
+          edge cases and Firebase rule mismatches.
+        </li>
+        <li>
+          Worked in <strong>bi-weekly Agile sprints</strong>: writing user stories, estimating
+          effort and demoing features.
+        </li>
+      </ul>
+    </section>
+    <footer>
+      Designed and built by <strong>Rohan Deshmukh</strong>, 2026 ·
+      <a href="index.html" style="color: var(--sky)">Back to portfolio</a>
+    </footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
