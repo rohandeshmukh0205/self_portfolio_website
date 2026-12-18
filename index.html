@@ -1,627 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Rohan Deshmukh — Software Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
-</head>
-<body>
-
-  <!-- ── NAV ── -->
-  <nav id="navbar">
-    <div class="nav-inner">
-      <a class="logo" href="#hero">RD<span class="logo-dot">.</span></a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="certifications.html">Courses ↗</a></li>
-        <li><a href="work.html">Work ↗</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a href="mailto:rohansureshdeshmukh385@gmail.com" class="nav-cta">Hire Me</a>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Rohan Deshmukh — Software Developer</title>
+  </head>
+  <body>
+    <canvas id="bg"></canvas>
+    <nav>
+      <a class="logo" href="index.html">RD<i>.</i></a>
+      <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
         <span></span><span></span><span></span>
       </button>
-    </div>
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <ul class="mobile-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="certifications.html">Courses ↗</a></li>
-        <li><a href="work.html">Work ↗</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- ── HERO ── -->
-  <section id="hero">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="hero-inner">
-      <div class="hero-badge" data-anim="fade-down">
-        <span class="live-dot"></span> Open to full-time opportunities
+      <div class="links" id="menu">
+        <a href="index.html#about">About</a><a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a><a href="index.html#projects">Projects</a>
+        <a href="index.html#education">Education</a><a href="work.html" data-p="work">Work</a>
+        <a href="certifications.html" data-p="certs">Courses</a>
+        <a href="index.html#contact">Contact</a>
       </div>
-      <h1 class="hero-name" data-anim="fade-up" data-delay="100">
-        Hi, I'm <span class="accent">Rohan</span><br>Deshmukh
-      </h1>
-      <div class="hero-role" data-anim="fade-up" data-delay="200">
-        <span class="role-prefix">I build —&nbsp;</span>
-        <span id="typewriter" class="role-word"></span><span class="cursor">|</span>
-      </div>
-      <p class="hero-desc" data-anim="fade-up" data-delay="300">
-        Software Developer with 6 months of production experience. 6+ end-to-end projects in Flutter and academic research in AI/ML and backend systems. Based in Pune, Maharashtra.
+    </nav>
+    <header id="hero">
+      <span class="pill"><i class="live"></i>Open to full-time opportunities</span>
+      <h1>Rohan<br />Deshmukh</h1>
+      <p class="role">I build <span id="tw"></span><i class="cur">|</i></p>
+      <p class="sub">
+        Software developer with 1 year of professional experience in Flutter and Python. I build
+        scalable applications and AI/ML projects in computer vision and anomaly detection, with
+        hands-on database work and end-to-end project delivery. Based in Pune.
       </p>
-      <div class="hero-actions" data-anim="fade-up" data-delay="400">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <a href="mailto:rohansureshdeshmukh385@gmail.com" class="btn btn-ghost">Get in Touch</a>
+      <p>
+        <a class="btn p" href="#projects">View my work</a>
+        <a class="btn" href="mailto:rohansureshdeshmukh385@gmail.com">Get in touch</a>
+      </p>
+      <div class="soc">
+        <a href="tel:9075862633">+91 90758 62633</a>
+        <a href="https://github.com/rohandeshmukh0205" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/rohan-deshmukh-b864b0307" target="_blank" rel="noopener"
+          >LinkedIn</a
+        >
       </div>
-      <div class="hero-socials" data-anim="fade-up" data-delay="500">
-        <a href="tel:9075862633" class="social-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5a19.79 19.79 0 01-3.07-8.67A2 2 0 012.18 1h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 8.09a16 16 0 006 6l.61-.61a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
-          +91 90758 62633
-        </a>
-        <a href="https://github.com/rohandeshmukh0205" target="_blank" class="social-link">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-          GitHub
-        </a>
-        <a href="https://linkedin.com/in/rohan-deshmukh-b864b0307" target="_blank" class="social-link">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
-      </div>
-    </div>
-    <div class="hero-scroll-hint" data-anim="fade-up" data-delay="700">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
+    </header>
 
-  <!-- ── ABOUT ── -->
-  <section id="about" class="sec">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="sec-eyebrow">About</p>
-        <h2 class="sec-title">A developer who ships <span class="accent">real things</span></h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>I'm a Software Developer who completed an <strong>MCA from Trinity Academy of Engineering, Pune</strong>.During my internship at Sarva Suvidhaen, I gained hands-on experience across the full Software Development Life Cycle (SDLC), including sprint planning, code reviews, feature development, and production bug fixes within an Agile environment.</p>
-          <p>I work at the intersection of <strong>AI/ML, mobile development, and backend systems</strong>. From custom Linux shells in C to real-time anomaly detection platforms to Flutter apps with offline-first sync — I like problems that require full-stack thinking.</p>
-          <p>I've presented research at <strong>Avishkar 2025</strong> at college and zonal levels, and hold IIT Bombay &amp; MeitY-certified credentials in Linux, AWS, and CCNA.</p>
-        </div>
-        <div class="about-stats reveal">
-          <div class="stat-item">
-            <span class="stat-num" data-target="9">0</span><span class="stat-unit">mo</span>
-            <span class="stat-label">Internship + Work experience</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" data-target="6">0</span><span class="stat-unit">+</span>
-            <span class="stat-label">end-to-end projects</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" data-target="35">0</span><span class="stat-unit">+</span>
-            <span class="stat-label">production bugs resolved</span>
-          </div>
-          <div class="stat-item">
-            <span class="stat-num" data-target="76">0</span><span class="stat-unit">%</span>
-            <span class="stat-label">MCA academic score</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── SKILLS ── -->
-  <section id="skills" class="sec sec-alt">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="sec-eyebrow">Skills</p>
-        <h2 class="sec-title">What I work <span class="accent">with</span></h2>
-        <p class="sec-sub">Hover any card to explore the stack</p>
-      </div>
-
-      <div class="skill-orbit-grid">
-
-        <!-- Languages -->
-        <div class="sk-domain reveal" data-delay="0">
-          <div class="sk-domain-header">
-            <span class="sk-domain-icon">🧠</span>
-            <span class="sk-domain-name">Languages</span>
-          </div>
-          <div class="sk-chips">
-            <span class="sk-chip" style="--i:0">Python</span>
-            <span class="sk-chip" style="--i:1">C++</span>
-            <span class="sk-chip" style="--i:2">Dart</span>
-            <span class="sk-chip" style="--i:3">Java</span>
-            <span class="sk-chip" style="--i:4">C</span>
-            <span class="sk-chip" style="--i:5">HTML / CSS</span>
-          </div>
-        </div>
-
-        <!-- Mobile -->
-        <div class="sk-domain reveal" data-delay="80">
-          <div class="sk-domain-header">
-            <span class="sk-domain-icon">📱</span>
-            <span class="sk-domain-name">Flutter & Mobile</span>
-          </div>
-          <div class="sk-chips">
-            <span class="sk-chip sk-chip--primary" style="--i:0">Flutter</span>
-            <span class="sk-chip" style="--i:1">Dart</span>
-            <span class="sk-chip" style="--i:2">Firebase</span>
-            <span class="sk-chip" style="--i:3">Provider</span>
-            <span class="sk-chip" style="--i:4">Riverpod</span>
-            <span class="sk-chip" style="--i:5">Hive</span>
-            <span class="sk-chip" style="--i:6">REST APIs</span>
-          </div>
-        </div>
-
-        <!-- Backend -->
-        <div class="sk-domain reveal" data-delay="160">
-          <div class="sk-domain-header">
-            <span class="sk-domain-icon">⚙️</span>
-            <span class="sk-domain-name">Backend & Python</span>
-          </div>
-          <div class="sk-chips">
-            <span class="sk-chip sk-chip--primary" style="--i:0">FastAPI</span>
-            <span class="sk-chip" style="--i:1">Django</span>
-            <span class="sk-chip" style="--i:2">Flask</span>
-            <span class="sk-chip" style="--i:3">Kafka</span>
-            <span class="sk-chip" style="--i:4">Docker</span>
-            <span class="sk-chip" style="--i:5">Pandas</span>
-            <span class="sk-chip" style="--i:6">NumPy</span>
-          </div>
-        </div>
-
-        <!-- AI / ML -->
-        <div class="sk-domain sk-domain--featured reveal" data-delay="0">
-          <div class="sk-domain-header">
-            <span class="sk-domain-icon">🤖</span>
-            <span class="sk-domain-name">AI / ML</span>
-          </div>
-          <div class="sk-chips">
-            <span class="sk-chip sk-chip--primary" style="--i:0">TensorFlow</span>
-            <span class="sk-chip sk-chip--primary" style="--i:1">PyTorch</span>
-            <span class="sk-chip" style="--i:2">OpenCV</span>
-            <span class="sk-chip" style="--i:3">MediaPipe</span>
-            <span class="sk-chip" style="--i:4">Scikit-learn</span>
-            <span class="sk-chip" style="--i:5">LSTM</span>
-            <span class="sk-chip" style="--i:6">CNN</span>
-            <span class="sk-chip" style="--i:7">Anomaly Detection</span>
-          </div>
-        </div>
-
-        <!-- Cloud -->
-        <div class="sk-domain reveal" data-delay="80">
-          <div class="sk-domain-header">
-            <span class="sk-domain-icon">☁️</span>
-            <span class="sk-domain-name">Cloud & DevOps</span>
-          </div>
-          <div class="sk-chips">
-            <span class="sk-chip sk-chip--primary" style="--i:0">AWS EC2</span>
-            <span class="sk-chip" style="--i:1">AWS S3</span>
-            <span class="sk-chip" style="--i:2">Lambda</span>
-            <span class="sk-chip" style="--i:3">Linux</span>
-            <span class="sk-chip" style="--i:4">Bash</span>
-            <span class="sk-chip" style="--i:5">Git / GitHub</span>
-            <span class="sk-chip" style="--i:6">CI/CD</span>
-          </div>
-        </div>
-
-        <!-- Database -->
-        <div class="sk-domain reveal" data-delay="160">
-          <div class="sk-domain-header">
-            <span class="sk-domain-icon">🗄️</span>
-            <span class="sk-domain-name">Databases</span>
-          </div>
-          <div class="sk-chips">
-            <span class="sk-chip sk-chip--primary" style="--i:0">SQL Server</span>
-            <span class="sk-chip" style="--i:1">MySQL</span>
-            <span class="sk-chip" style="--i:2">SQLite</span>
-            <span class="sk-chip" style="--i:3">InfluxDB</span>
-            <span class="sk-chip" style="--i:4">Schema Design</span>
-            <span class="sk-chip" style="--i:5">Query Optimization</span>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── EXPERIENCE ── -->
-  <section id="experience" class="sec">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="sec-eyebrow">Experience</p>
-        <h2 class="sec-title">Where I've <span class="accent">worked</span></h2>
-      </div>
-       <div class="exp-card reveal" style="margin-bottom: 2rem;">
-        <div class="exp-timeline-dot"></div>
-        <div class="exp-body">
-          <div class="exp-top">
-            <div>
-              <h3 class="exp-role">Software Developer Intern</h3>
-              <p class="exp-company">Sarva Suvidhaen Private Limited &nbsp;·&nbsp; Remote</p>
-            </div>
-            <span class="exp-badge">Oct 2025 – Jun 2026</span>
-          </div>
-          <ul class="exp-list">
-            <li>Contributed to the development and maintenance of the <strong> Railways Passenger Feedback System (pf-sr.suvidhaen.com)</strong>, supporting a live production application used by railway passengers and officials.</li>
-            <li>Developed and enhanced application features across the SDLC, collaborating with cross-functional teams in an Agile environment.</li>
-            <li>Wrote and maintained <strong>Unit tests</strong>, improving code quality and helping increase overall test coverage across multiple modules.</li>
-            <li>Fixed production and functional defects, ensuring application stability, reliability, and a seamless user experience.</li>
-            <li>Participated in code reviews and collaborative debugging sessions to improve code quality and team knowledge sharing.</li>
-          </ul>
-          <div class="exp-tags">
-            <span class="tag">Agile / Scrum</span><span class="tag">Code Review</span><span class="tag">Full SDLC</span><span class="tag">Production Debugging</span>
-          </div>
-        </div>
-      </div>
-    
-   
-    <div class="exp-card reveal">
-        <div class="exp-timeline-dot"></div>
-        <div class="exp-body">
-          <div class="exp-top">
-            <div>
-              <h3 class="exp-role">Software Developer Intern</h3>
-              <p class="exp-company">Sarva Suvidhaen Private Limited &nbsp;·&nbsp; Remote</p>
-            </div>
-            <span class="exp-badge">Oct 2025 – Jun 2026</span>
-          </div>
-          <ul class="exp-list">
-            <li>Contributed across the full SDLC — design, development, testing, and deployment — for a live production application within a cross-functional Agile team.</li>
-            <li>Developed and maintained <strong>5+ backend features</strong>, resolving <strong>35+ production bugs</strong> and improving overall application stability.</li>
-            <li>Participated in bi-weekly sprint planning and <strong>20+ code reviews</strong>, collaborating with senior developers to reduce merge conflicts.</li>
-            <li>Debugged live production issues under time constraints, strengthening root-cause analysis and system reliability skills.</li>
-          </ul>
-          <div class="exp-tags">
-            <span class="tag">Agile / Scrum</span><span class="tag">Code Review</span><span class="tag">Full SDLC</span><span class="tag">Production Debugging</span>
-          </div>
-          <div style="margin-top:1.4rem;display:flex;gap:.8rem;flex-wrap:wrap">
-            <a href="work.html" class="btn btn-primary" style="font-size:.82rem;padding:.55rem 1.2rem">View Full Work Details ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-    
-  </section>
-
-  <!-- ── PROJECTS ── -->
-  <section id="projects" class="sec sec-alt">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="sec-eyebrow">Projects</p>
-        <h2 class="sec-title">Things I've <span class="accent">built</span></h2>
-      </div>
-      <div class="projects-grid">
-
-        <div class="proj-card reveal">
-          <div class="proj-thumb proj-thumb--white">
-            <img src="assets/logo.png" alt="ChalakDristi — AI Driver Monitoring">
-            <span class="proj-thumb-year">2026</span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">ChalakDristi</h3>
-            <p class="proj-sub">AI-Based Driver Drowsiness &amp; Distraction Detection</p>
-            <p class="proj-desc">Real-time driver monitoring using MediaPipe FaceMesh, EAR analysis for drowsiness, and solvePnP for head-pose distraction. Flask dashboard with SQLite, PDF reports, and dual email/WhatsApp alerts.</p>
-            <div class="tags">
-              <span class="tag tag-blue">Python</span><span class="tag tag-blue">OpenCV</span><span class="tag tag-blue">MediaPipe</span><span class="tag">Flask</span><span class="tag">SQLite</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card reveal" data-delay="80">
-          <div class="proj-thumb proj-thumb--white">
-            <img src="assets/logo2.png" alt="LogSentinel — Real-Time Log Anomaly Detection">
-            <span class="proj-thumb-year">2026</span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">LogSentinel</h3>
-            <p class="proj-sub">Real-Time Log Anomaly Detection Platform</p>
-            <p class="proj-desc">Linux system monitoring via Python + Kafka streaming CPU/memory/network metrics. Isolation Forest and LSTM Autoencoder anomaly detection with Grafana/InfluxDB visualization.</p>
-            <div class="tags">
-              <span class="tag tag-blue">Python</span><span class="tag tag-blue">Kafka</span><span class="tag tag-blue">LSTM</span><span class="tag">Grafana</span><span class="tag">InfluxDB</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card reveal" data-delay="160">
-          <div class="proj-thumb proj-thumb--white">
-            <img src="assets/logo3.jpg" alt="CCTV Anomaly Detection">
-            <span class="proj-thumb-year">2026</span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">CCTV Anomaly Detection</h3>
-            <p class="proj-sub">Computer Vision Surveillance Pipeline</p>
-            <p class="proj-desc">Frame differencing + unsupervised ML to flag anomalous events in video streams in real time with minimal false positives — no labeled training data required.</p>
-            <div class="tags">
-              <span class="tag tag-blue">Python</span><span class="tag tag-blue">OpenCV</span><span class="tag tag-blue">Unsupervised ML</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card reveal" data-delay="0">
-          <div class="proj-thumb proj-thumb--slate">
-            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#334155"/>
-                  <stop offset="100%" stop-color="#1E293B"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g4)"/>
-              <!-- terminal lines -->
-              <text x="60" y="60" font-family="monospace" font-size="13" fill="#22D3EE">$ ls -la | grep .c</text>
-              <text x="60" y="82" font-family="monospace" font-size="13" fill="rgba(255,255,255,0.5)">-rw-r--r-- shell.c</text>
-              <text x="60" y="104" font-family="monospace" font-size="13" fill="#22D3EE">$ ./myshell</text>
-              <text x="60" y="126" font-family="monospace" font-size="13" fill="#A3E635">rohan@unix:~$</text>
-              <rect x="290" y="114" width="9" height="16" fill="#A3E635" opacity="0.8"/>
-              <text x="200" y="162" text-anchor="middle" font-family="monospace" font-size="11" fill="rgba(255,255,255,0.4)">C · Piping · I/O Redirect · Process Mgmt</text>
-            </svg>
-            <span class="proj-thumb-year">2024</span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">Custom UNIX Shell</h3>
-            <p class="proj-sub">Systems Programming in C</p>
-            <p class="proj-desc">Functional UNIX shell in C with command piping, I/O redirection, and command history. Deep dive into process management, file descriptors, and OS internals.</p>
-            <div class="tags">
-              <span class="tag tag-blue">C</span><span class="tag tag-blue">Linux</span><span class="tag">OS Internals</span><span class="tag">Systems</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card reveal" data-delay="80">
-          <div class="proj-thumb proj-thumb--white">
-            <img src="assets/logo4.png" alt="swacchrailways — Flutter Station Rating App">
-            <span class="proj-thumb-year">2026</span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">SwachhRailways</h3>
-            <p class="proj-sub">Flutter Station Rating App</p>
-            <p class="proj-desc">
-Contributed to the development and maintenance of a Flutter-based station rating application, implementing offline data handling, connectivity-aware synchronization, and role-based user workflows for enhanced reliability and user experience.
-</p><div class="tags">
-              <span class="tag tag-blue">Flutter</span><span class="tag tag-blue">Dart</span><span class="tag">Hive</span><span class="tag">Firebase</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="proj-card reveal" data-delay="160">
-          <div class="proj-thumb proj-thumb--indigo">
-            <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="g6" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#4F46E5"/>
-                  <stop offset="100%" stop-color="#312E81"/>
-                </linearGradient>
-              </defs>
-              <rect width="400" height="180" fill="url(#g6)"/>
-              <!-- issue card mockup -->
-              <rect x="80" y="35" width="240" height="48" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-              <rect x="80" y="93" width="240" height="48" rx="6" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-              <!-- status dots -->
-              <circle cx="100" cy="59" r="5" fill="#4ADE80"/>
-              <circle cx="100" cy="117" r="5" fill="#FACC15"/>
-              <!-- text lines -->
-              <rect x="116" y="52" width="100" height="7" rx="3" fill="rgba(255,255,255,0.5)"/>
-              <rect x="116" y="64" width="70" height="5" rx="3" fill="rgba(255,255,255,0.25)"/>
-              <rect x="116" y="110" width="120" height="7" rx="3" fill="rgba(255,255,255,0.5)"/>
-              <rect x="116" y="122" width="80" height="5" rx="3" fill="rgba(255,255,255,0.25)"/>
-              <text x="200" y="162" text-anchor="middle" font-family="monospace" font-size="11" fill="rgba(255,255,255,0.7)">Flutter · Provider · Local Persistence</text>
-            </svg>
-            <span class="proj-thumb-year">2024</span>
-          </div>
-          <div class="proj-body">
-            <h3 class="proj-name">Issue Tracker App</h3>
-            <p class="proj-sub">GitHub-Style Flutter TODO App</p>
-            <p class="proj-desc">Mobile issue tracker inspired by GitHub with Provider state management, local persistence, timetable features, activity logging, and a clean developer-focused UI.</p>
-            <div class="tags">
-              <span class="tag tag-blue">Flutter</span><span class="tag tag-blue">Provider</span><span class="tag">Dart</span><span class="tag">Local DB</span>
-            </div>
-          </div>
-        </div>
-
-
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ── EDUCATION ── -->
-  <section id="education" class="sec">
-    <div class="container">
-      <div class="sec-head reveal">
-        <p class="sec-eyebrow">Education</p>
-        <h2 class="sec-title">Academic <span class="accent">Journey</span></h2>
-      </div>
-
-      <!-- TIMELINE -->
-      <div class="edu-timeline">
-        <div class="edu-timeline-line"></div>
-
-        <!-- MCA -->
-        <div class="edu-tl-item reveal" data-delay="0">
-          <div class="edu-tl-dot">
-            <span class="edu-tl-dot-inner"></span>
-          </div>
-          <div class="edu-tl-year-tag">2024 – 2026</div>
-          <div class="edu-tl-card">
-            <div class="edu-tl-card-top">
-              <div class="edu-tl-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3.33 1.67 8.67 1.67 12 0v-5"/></svg>
-              </div>
-              <div>
-                <h3 class="edu-tl-degree">Master of Computer Applications</h3>
-                <p class="edu-tl-inst">Trinity Academy of Engineering, Pune</p>
-              </div>
-            </div>
-            <div class="edu-tl-card-bottom">
-              <div class="edu-tl-meta">
-                <span class="edu-tl-badge edu-tl-badge--current">Completed</span>
-                <span class="edu-tl-tag">MCA</span>
-                <span class="edu-tl-tag">Pune</span>
-              </div>
-              <div class="edu-tl-gpa-wrap">
-                <span class="edu-tl-gpa-label">CGPA</span>
-                <span class="edu-tl-gpa">8.48</span>
-                <div class="edu-tl-gpa-bar">
-                  <div class="edu-tl-gpa-fill" data-pct="84.8"></div>
+    <section id="about">
+      <h2>About me</h2>
+      <p class="sub">Move your mouse over the badge. Click it to flip.</p>
+      <div class="aboutgrid">
+        <div class="lan">
+          <div class="idc fl" data-tilt tabindex="0" role="button" aria-label="Flip ID card">
+            <div class="inner">
+              <div class="f">
+                <div class="band">Developer ID</div>
+                <div class="idbody">
+                  <div class="avatar">
+                    <span>RD</span>
+                    <img src="assets/rohan.png" alt="Rohan Deshmukh" onerror="this.remove()" />
+                  </div>
+                  <h3>Rohan Deshmukh</h3>
+                  <span class="pill">Software Developer</span>
+                  <dl>
+                    <div>
+                      <dt>Based in</dt>
+                      <dd>Pune, Maharashtra</dd>
+                    </div>
+                    <div>
+                      <dt>Stack</dt>
+                      <dd>Flutter, Python, AI/ML</dd>
+                    </div>
+                    <div>
+                      <dt>Education</dt>
+                      <dd>MCA, Trinity Academy</dd>
+                    </div>
+                    <div>
+                      <dt>Status</dt>
+                      <dd><i class="live"></i> Open to work</dd>
+                    </div>
+                  </dl>
+                  <div class="bars"></div>
+                  <span class="tap">Click to flip</span>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BSc -->
-        <div class="edu-tl-item reveal" data-delay="120">
-          <div class="edu-tl-dot">
-            <span class="edu-tl-dot-inner"></span>
-          </div>
-          <div class="edu-tl-year-tag">2021 – 2024</div>
-          <div class="edu-tl-card">
-            <div class="edu-tl-card-top">
-              <div class="edu-tl-icon-wrap">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3.33 1.67 8.67 1.67 12 0v-5"/></svg>
-              </div>
-              <div>
-                <h3 class="edu-tl-degree">Bachelor of Computer Science</h3>
-                <p class="edu-tl-inst">Balwant College, Vita</p>
-              </div>
-            </div>
-            <div class="edu-tl-card-bottom">
-              <div class="edu-tl-meta">
-                <span class="edu-tl-badge edu-tl-badge--current">Completed</span>
-                <span class="edu-tl-tag">B.Sc CS</span>
-                <span class="edu-tl-tag">Vita</span>
-              </div>
-              <div class="edu-tl-gpa-wrap">
-                <span class="edu-tl-gpa-label">CGPA</span>
-                <span class="edu-tl-gpa">8.70</span>
-                <div class="edu-tl-gpa-bar">
-                  <div class="edu-tl-gpa-fill" data-pct="87"></div>
+              <div class="b back">
+                <h3>By the numbers</h3>
+                <div class="stats">
+                  <div><b data-n="103">0</b><small>production bugs fixed</small></div>
+                  <div><b data-n="96">0</b><small>code reviews</small></div>
+                  <div><b data-n="6">0</b><small>end-to-end projects</small></div>
+                  <div><b data-n="8.48">0</b><small>MCA CGPA</small></div>
                 </div>
+                <p class="sm mut">rohansureshdeshmukh385@gmail.com</p>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- HSC -->
-        <div class="edu-tl-item reveal" data-delay="240">
-          <div class="edu-tl-dot">
-            <span class="edu-tl-dot-inner"></span>
-          </div>
-          <div class="edu-tl-year-tag">2020 – 2021</div>
-          <div class="edu-tl-card">
-            <div class="edu-tl-card-top">
-              <div class="edu-tl-icon-wrap edu-tl-icon-wrap--sm">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-              </div>
-              <div>
-                <h3 class="edu-tl-degree">HSC — 12th Standard</h3>
-                <p class="edu-tl-inst">Maharashtra State Board (MSBSHSE)</p>
-              </div>
-            </div>
-            <div class="edu-tl-card-bottom">
-              <div class="edu-tl-meta">
-                <span class="edu-tl-tag">Science</span>
-                <span class="edu-tl-tag">Maharashtra</span>
-              </div>
-              <div class="edu-tl-gpa-wrap">
-                <span class="edu-tl-gpa-label">Score</span>
-                <span class="edu-tl-gpa">68%</span>
-                <div class="edu-tl-gpa-bar">
-                  <div class="edu-tl-gpa-fill" data-pct="68"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- end timeline -->
-
-      <!-- CERTS + ACHIEVEMENTS -->
-      <div class="certs-ach reveal">
-        <div class="certs-col">
-          <p class="sec-eyebrow" style="margin-bottom:1.4rem">Certifications</p>
-          <div class="cert-list">
-            <div class="cert-row">
-              <div class="cert-icon-wrap">🐧</div>
-              <div>
-                <strong>Linux</strong>
-                <small>SevenMentor · IIT Bombay · MeitY · Aug 2024</small>
-              </div>
-            </div>
-            <div class="cert-row">
-              <div class="cert-icon-wrap">☁️</div>
-              <div>
-                <strong>AWS</strong>
-                <small>SevenMentor · IIT Bombay · MeitY · Jun 2025</small>
-              </div>
-            </div>
-            <div class="cert-row">
-              <div class="cert-icon-wrap">🌐</div>
-              <div>
-                <strong>CCNA</strong>
-                <small>SevenMentor · IIT Bombay · MeitY · Jan 2026</small>
-              </div>
-            </div>
-          </div>
-          <a href="certifications.html" class="btn btn-ghost" style="margin-top:1.2rem;font-size:.82rem;padding:.55rem 1.2rem;display:inline-flex">View All Credentials ↗</a>
-        </div>
-        <div class="ach-col">
-          <p class="sec-eyebrow" style="margin-bottom:1.4rem">Achievements</p>
-          <div class="ach-list">
-            <div class="ach-row">
-              <span class="ach-icon">🏛️</span>
-              <p>Research poster at <strong>Avishkar 2025 — College Level</strong></p>
-            </div>
-            <div class="ach-row">
-              <span class="ach-icon">🥇</span>
-              <p>Advanced to <strong>Avishkar 2025 — Zonal Level</strong>, representing college among top research presentations</p>
-            </div>
-          </div>
+        <div class="txt">
+          <p>
+            I'm a software developer with an
+            <strong>MCA from Trinity Academy of Engineering, Pune</strong>. At Sarva Suvidhaen I
+            worked across the full software lifecycle: sprint planning, code reviews, feature
+            development and production bug fixes in an Agile team.
+          </p>
+          <p>
+            I work where <strong>AI/ML, mobile and backend systems</strong> meet: from a custom UNIX
+            shell in C, to real-time anomaly detection, to Flutter apps that sync offline-first.
+          </p>
+          <p>
+            I presented research at <strong>Avishkar 2025</strong> (college and zonal levels) and
+            hold IIT Bombay and MeitY certified credentials in Linux, AWS and CCNA.
+          </p>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section id="skills" class="alt">
+      <h2>Skills</h2>
+      <div class="skgrid" id="skgrid"></div>
+    </section>
 
-  <!-- ── CONTACT ── -->
-  <section id="contact" class="sec sec-alt">
-    <div class="container">
-      <div class="contact-wrap reveal">
-        <p class="sec-eyebrow">Contact</p>
-        <h2 class="sec-title" style="margin-bottom:1rem">Let's build something <span class="accent">together</span></h2>
-        <p class="contact-sub">I'm actively looking for full-time Software Developer roles. Whether you have a role, a project, or just want to connect — my inbox is open.</p>
-        <a href="mailto:rohansureshdeshmukh385@gmail.com" class="btn btn-primary btn-lg">
-          Say Hello →
-        </a>
-        <div class="contact-links">
-          <a href="tel:9075862633">📞 +91 90758 62633</a>
-          <a href="https://github.com/rohandeshmukh0205" target="_blank">⌨ GitHub</a>
-          <a href="https://linkedin.com/in/rohan-deshmukh-b864b0307" target="_blank">💼 LinkedIn</a>
-          <span>📍 Pune, Maharashtra</span>
+    <section id="experience">
+      <h2>Experience</h2>
+      
+
+      <div class="exp rv" data-tilt>
+        <div class="exptop">
+          <div>
+            <h3>Software Developer</h3>
+            <p class="mut">Sarva Suvidhaen Private Limited · Remote</p>
+          </div>
+          <span class="badge">Apr 2026 – Dec 2026</span>
         </div>
+        <ul>
+          <li>
+            Contributed to the full SDLC (development, testing, debugging and deployment) of a live
+            production application.
+          </li>
+          <li>
+            Developed and maintained <strong>7+ backend features</strong> and resolved
+            <strong>103+ production bugs</strong>, improving stability and reliability.
+          </li>
+          <li>
+            Raised <strong>300+ pull requests</strong> and completed <strong>150+ code
+            reviews</strong> across 5 repositories, and took part in bi-weekly sprint planning with
+            senior developers in an Agile team.
+          </li>
+          <li>
+            Built the <strong>Monthly Billing Attendance</strong> flow (shift-wise attendance
+            generation with Excel and PDF export) and improved station PDF reports.
+          </li>
+        </ul>
+        <span class="tag">Agile / Scrum</span>
+        <span class="tag">Code Review</span>
+        <span class="tag">Full SDLC</span>
+        <span class="tag">Production Debugging</span>
+        <p style="margin-top: 1rem">
+          <a class="btn p" href="work.html">View full work details</a>
+        </p>
+      </div>
+
+      <div class="exp rv" data-tilt>
+        <div class="exptop">
+          <div>
+            <h3>Software Developer Intern</h3>
+            <p class="mut">Sarva Suvidhaen Private Limited · Remote</p>
+          </div>
+          <span class="badge">Oct 2025 – Apr 2026</span>
+        </div>
+        <ul>
+          <li>
+            Developed and maintained features of the
+            <strong>Railway Passenger Feedback System</strong> (pf-sr.suvidhaen.com), writing unit
+            tests to improve coverage.
+          </li>
+          <li>
+            Fixed functional defects and supported production debugging, collaborating with
+            cross-functional teams in Agile.
+          </li>
+        </ul>
+        <span class="tag">Unit Testing</span>
+        <span class="tag">Debugging</span>
+        <span class="tag">Agile</span>
+        <span class="tag">Cross-functional teams</span>
+      </div>
+    </section>
+
+    <section id="projects" class="alt">
+      <h2>Projects</h2>
+      <div class="pgrid" id="pgrid"></div>
+    </section>
+    <div class="modal" id="modal" hidden>
+      <div class="mbox" role="dialog" aria-modal="true">
+        <button class="x" aria-label="Close">×</button>
+        <div id="mc"></div>
       </div>
     </div>
-  </section>
 
-  <!-- ── FOOTER ── -->
-  <footer>
-    <p>Designed &amp; built by <strong>Rohan Deshmukh</strong> · 2026</p>
-  </footer>
+    <section id="education">
+      <h2>Education</h2>
+      <p class="sub">Scroll to drive down the road. The car stops at each milestone.</p>
+      <div class="map" id="map">
+        <svg viewBox="0 0 600 1000" preserveAspectRatio="none">
+          <path
+            id="road"
+            d="M300 30 C470 120 470 230 300 300 S130 470 300 540 S470 710 300 780 S130 850 200 930 S280 975 300 985"
+            fill="none"
+            stroke="#CFE4F5"
+            stroke-width="34"
+            stroke-linecap="round"
+          />
+          <path
+            d="M300 30 C470 120 470 230 300 300 S130 470 300 540 S470 710 300 780 S130 850 200 930 S280 975 300 985"
+            fill="none"
+            stroke="#fff"
+            stroke-width="2"
+            stroke-dasharray="10 12"
+          />
+          <path id="lit" fill="none" stroke="#0EA5E9" stroke-width="4" stroke-linecap="round" />
+          <g id="car">
+            <rect x="-15" y="-8" width="30" height="16" rx="6" fill="#4F46E5" />
+            <rect x="-3" y="-6" width="10" height="12" rx="2" fill="#fff" opacity=".7" />
+          </g>
+        </svg>
+        <div class="stop" data-f=".14">
+          <b>HSC, 12th Standard</b>2020 – 2021<br />Maharashtra State Board, Science<br /><em
+            >68%</em
+          >
+        </div>
+        <div class="stop" data-f=".41">
+          <b>B.Sc. Computer Science</b>2021 – 2024<br />Balwant College, Vita<br /><em
+            >CGPA 8.70</em
+          >
+        </div>
+        <div class="stop" data-f=".68">
+          <b>MCA</b>2024 – 2026<br />Trinity Academy of Engineering, Pune<br /><em>CGPA 8.48</em>
+        </div>
+        <div class="stop" data-f=".97">
+          <b>Next stop</b>Flutter and mobile roles<br />Pune and Bengaluru
+        </div>
+      </div>
+    </section>
 
-  <script src="script.js"></script>
-</body>
+    <section id="more" class="alt">
+      <h2>Work and courses</h2>
+      <p class="sub">A short look here. The full details are on their own pages.</p>
+      <div class="two">
+        <div class="tz rv" data-tilt>
+          <span class="pill"><i class="live"></i>Featured project</span>
+          <h3>SwachhRailways</h3>
+          <p>
+            A Flutter app where citizens and officers rate railway station cleanliness, even
+            offline. I built its offline sync engine and role-based flows.
+          </p>
+          <span class="tag bl">Flutter</span><span class="tag bl">Hive</span>
+          <span class="tag">Firebase</span>
+          <p style="margin-top: 1rem">
+            <a class="btn p" href="work.html">Read the full work details</a>
+          </p>
+        </div>
+        <div class="tz rv" data-tilt>
+          <span class="pill">SevenMentor · IIT Bombay · MeitY</span>
+          <h3>Courses and achievements</h3>
+          <p>
+            Linux (Aug 2024), AWS (Jun 2025) and CCNA (Jan 2026), plus a research poster at Avishkar
+            2025 that reached the zonal level.
+          </p>
+          <span class="tag bl">Linux</span><span class="tag bl">AWS</span>
+          <span class="tag bl">CCNA</span><span class="tag">Avishkar 2025</span>
+          <p style="margin-top: 1rem">
+            <a class="btn p" href="certifications.html">See all credentials</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Let's build something together</h2>
+      <p class="sub">
+        I'm looking for full-time software developer roles. Whether you have a role, a project or
+        just want to connect, my inbox is open.
+      </p>
+      <p><a class="btn p" href="mailto:rohansureshdeshmukh385@gmail.com">Say hello</a></p>
+      <div class="soc">
+        <a href="tel:9075862633">+91 90758 62633</a>
+        <a href="https://github.com/rohandeshmukh0205" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/rohan-deshmukh-b864b0307" target="_blank" rel="noopener"
+          >LinkedIn</a
+        >
+        <span>Pune, Maharashtra</span>
+      </div>
+    </section>
+    <footer>Designed and built by <strong>Rohan Deshmukh</strong>, 2026</footer>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
